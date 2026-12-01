@@ -3,10 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>KEPT / KEPT-X (มข.) — แบบทดสอบเตรียมสอบครบ 100 ข้อ (รวม Listening + ใบ้เทคนิค)</title>
   <meta name="description" content="แบบทดสอบจำลองเตรียมสอบ KEPT / KEPT-X มหาวิทยาลัยขอนแก่น ครบ 5 พาร์ท 100 ข้อ (Listening พร้อมเสียงพูด TTS, Conversation, Structure, Vocabulary, Reading) พร้อมระบบใบ้เทคนิคและวิเคราะห์จุดอ่อน" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+
+    /* === Design tokens (self-contained — replaces Antigravity-injected theme) === */
+    :root {
+      color-scheme: light dark;
+      --background: #f5f6f9;
+      --foreground: #1e2733;
+      --card: #ffffff;
+      --card-border: #e4e8ee;
+      --content: #eef1f5;
+      --border: #e1e5ea;
+      --primary: #4f46e5;
+      --primary-foreground: #ffffff;
+      --secondary: #eef1f6;
+      --secondary-foreground: #1e2733;
+      --muted-foreground: #6b7480;
+      --success: #15934f;
+      --warning: #c9780a;
+      --error: #dc2626;
+      --chart-1: #2563eb; /* Conversation */
+      --chart-2: #059669; /* Structure */
+      --chart-3: #ea580c; /* Vocabulary */
+      --chart-4: #0891b2; /* Reading */
+      --chart-5: #7c3aed; /* Listening */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f1318;
+        --foreground: #e7eaef;
+        --card: #171c23;
+        --card-border: #28303a;
+        --content: #1b2129;
+        --border: #2a323d;
+        --primary: #818cf8;
+        --primary-foreground: #0f1318;
+        --secondary: #222a35;
+        --secondary-foreground: #e7eaef;
+        --muted-foreground: #9aa4b2;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #34d399;
+        --chart-3: #fb923c;
+        --chart-4: #38bdf8;
+        --chart-5: #a78bfa;
+      }
+    }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; min-height: 100%; }
 

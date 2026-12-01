@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEPT / KEPT-X (มข.) — แบบทดสอบเตรียมสอบครบ 100 ข้อ (รวม Listening + ใบ้เทคนิค)</title>
+  <meta name="description" content="แบบทดสอบจำลองเตรียมสอบ KEPT / KEPT-X มหาวิทยาลัยขอนแก่น ครบ 5 พาร์ท 100 ข้อ (Listening พร้อมเสียงพูด TTS, Conversation, Structure, Vocabulary, Reading) พร้อมระบบใบ้เทคนิคและวิเคราะห์จุดอ่อน" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+    }
+    .surface-subtle {
+      background: var(--content);
+      border: 1px solid var(--border);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover { background: var(--content); border-color: var(--primary); }
+
+    /* Adaptive tinted badges using color-mix for both light and dark modes */
+    .tint-primary {
+      background: color-mix(in srgb, var(--primary) 13%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .tint-success {
+      background: color-mix(in srgb, var(--success) 13%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    }
+    .tint-warning {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .tint-error {
+      background: color-mix(in srgb, var(--error) 13%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 32%, transparent);
+    }
+
+    /* Clue highlighting inside sentence/passage/transcript when Hint is active */
+    .cue-mark {
+      background: color-mix(in srgb, var(--warning) 24%, transparent);
+      color: var(--foreground);
+      border-bottom: 2px solid var(--warning);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+    .blank-slot {
+      display: inline-block;
+      min-width: 72px;
+      text-align: center;
+      border-bottom: 2px dashed var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0 6px;
+      margin: 0 2px;
+    }
+
+    .option-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--foreground);
+      transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 6%, var(--card));
+    }
+    .option-btn.is-selected {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, var(--card));
+    }
+    .option-btn.is-correct {
+      border-color: var(--success);
+      background: color-mix(in srgb, var(--success) 14%, var(--card));
+    }
+    .option-btn.is-wrong {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 13%, var(--card));
+    }
+
+    .nav-dot {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      transition: all 0.12s ease;
+    }
+    .nav-dot:hover { border-color: var(--primary); color: var(--foreground); }
+    .nav-dot.is-current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 28%, transparent);
+      color: var(--foreground);
+      font-weight: 700;
+    }
+    .nav-dot.is-answered {
+      background: color-mix(in srgb, var(--primary) 16%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      color: var(--foreground);
+    }
+    .nav-dot.is-correct {
+      background: color-mix(in srgb, var(--success) 18%, var(--card));
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .nav-dot.is-wrong {
+      background: color-mix(in srgb, var(--error) 16%, var(--card));
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .nav-dot.is-flagged { position: relative; }
+    .nav-dot.is-flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--warning);
+    }
+
+    /* Animated equalizer bars when TTS audio is playing */
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+    .eq-bars span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--primary);
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+        <button id="btn-home-logo" class="flex items-center gap-2.5 text-left min-w-0 group" title="กลับหน้าหลัก">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-sm font-bold" style="background:var(--primary);color:var(--primary-foreground);">K</span>
+          <div class="min-w-0">
+            <div class="text-sm font-bold leading-tight truncate">KEPT / KEPT-X Prep</div>
+            <div id="header-sub" class="text-xs text-[var(--muted-foreground)] truncate">ครบ 5 พาร์ท 100 ข้อ (Listening + ข้อเขียน)</div>
+          </div>
+        </button>
+
+        <div id="header-controls" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div id="timer-pill" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono tabular-nums surface-subtle">
+            <span aria-hidden="true">⏱</span>
+            <span id="timer-display">120:00</span>
+          </div>
+          <button id="btn-cheat-sheet" class="btn-ghost px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5" title="เปิดคู่มือสรุปเทคนิค">
+            <span aria-hidden="true">📘</span>
+            <span class="hidden sm:inline">สูตรลัด KEPT</span>
+          </button>
+          <button id="btn-open-nav" class="hidden btn-ghost px-2.5 py-1.5 rounded-lg text-xs font-medium items-center gap-1.5" title="ดูผังข้อสอบทั้งหมด">
+            <span aria-hidden="true">▦</span>
+            <span id="nav-progress-label">0/100</span>
+          </button>
+          <button id="btn-finish-top" class="hidden btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">
+            ส่งข้อสอบ
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="main-view" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6">
+      <!-- Dynamic views rendered here -->
+    </main>
+  </div>
+
+  <!-- Cheat Sheet Modal -->
+  <div id="modal-cheat" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background:rgba(0,0,0,0.52);">
+    <div class="surface-card w-full sm:max-w-2xl max-h-[88vh] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl fade-in">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">คู่มือสรุปเทคนิคพิชิตข้อสอบ KEPT / KEPT-X (มข.)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">สูตรลัดครบทั้ง 5 พาร์ท รวม Listening, Grammar, Vocab และ Reading</p>
+        </div>
+        <button id="btn-close-cheat" class="btn-ghost w-8 h-8 rounded-lg flex items-center justify-center text-sm" aria-label="ปิด">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- Listening Strategy -->
+        <section>
+          <h3 class="text-sm font-bold mb-2 flex items-center gap-1.5">
+            <span class="tint-primary px-2 py-0.5 rounded text-xs">1</span>
+            เทคนิคพาร์ท Listening (20 ข้อ)
+          </h3>
+          <div class="surface-subtle rounded-xl p-3 text-xs text-[var(--muted-foreground)] space-y-1.5 leading-relaxed">
+            <div>• <strong class="text-[var(--foreground)]">อ่านโจทย์และตัวเลือกก่อนกดฟัง:</strong> ดู Wh-word (<span class="font-mono text-[var(--foreground)]">Where, When, Why, Who, How long</span>) เพื่อรู้ล่วงหน้าว่าต้องดักฟังอะไร</div>
+            <div>• <strong class="text-[var(--foreground)]">ระวังคำเปลี่ยนใจ / กับดักตัวเลข:</strong> มักพูดเวลาหรือหมายเลขเดิมก่อน แล้วค่อยแก้ด้วย <span class="font-mono text-[var(--foreground)]">actually, instead, moved to, however</span> — คำตอบมักอยู่หลังคำเหล่านี้!</div>
+            <div>• <strong class="text-[var(--foreground)]">จับประโยคสุดท้ายใน Short Conversations:</strong> ข้อสอบมักถามว่าผู้พูดจะทำอะไรต่อ หรือทำไมถึงปฏิเสธข้อเสนอแรก</div>
+          </div>
+        </section>
+
+        <!-- 6 Tense Hearts -->
+        <section>
+          <h3 class="text-sm font-bold mb-2 flex items-center gap-1.5">
+            <span class="tint-primary px-2 py-0.5 rounded text-xs">2</span>
+            รหัสลับ 6 หัวใจของ Tense (พาร์ท Structure)
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div class="surface-subtle rounded-xl p-2.5">
+              <div class="font-bold text-xs">Present</div>
+              <div class="font-mono text-xs text-[var(--primary)] mt-0.5">V.1 (s/es)</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">ข้อเท็จจริง / กิจวัตร (always, every)</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-2.5">
+              <div class="font-bold text-xs">Past</div>
+              <div class="font-mono text-xs text-[var(--primary)] mt-0.5">V.2</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">อดีตจบแล้ว (yesterday, ago, last)</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-2.5">
+              <div class="font-bold text-xs">Future</div>
+              <div class="font-mono text-xs text-[var(--primary)] mt-0.5">will + V.inf</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">อนาคต (tomorrow, next, by...)</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-2.5">
+              <div class="font-bold text-xs">Continuous</div>
+              <div class="font-mono text-xs text-[var(--primary)] mt-0.5">be + V.ing</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">กำลังเกิด (now, while, at 8 p.m.)</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-2.5">
+              <div class="font-bold text-xs">Perfect</div>
+              <div class="font-mono text-xs text-[var(--primary)] mt-0.5">have/has/had + V.3</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">ต่อเนื่อง/เสร็จแล้ว (since, for, already)</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-2.5">
+              <div class="font-bold text-xs">Passive</div>
+              <div class="font-mono text-xs text-[var(--primary)] mt-0.5">be + V.3</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">ประธานถูกกระทำ (มักมี by + ผู้ทำ)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Before/After Gap & Preposition -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="surface-subtle rounded-xl p-3">
+            <h3 class="text-xs font-bold mb-1.5">เทคนิคมองตรง "ช่องว่าง"</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              โฟกัสคำ <strong class="text-[var(--foreground)]">หน้าช่องว่าง</strong> (ประธาน, กริยาช่วย, Preposition, Article) และ
+              <strong class="text-[var(--foreground)]">หลังช่องว่าง</strong> (คำนาม, กรรม, by, คำบอกเวลา) เพื่อตัดช้อยส์ผิดโครงสร้างทันทีโดยไม่ต้องแปลทั้งประโยค
+            </p>
+          </div>
+          <div class="surface-subtle rounded-xl p-3">
+            <h3 class="text-xs font-bold mb-1.5">กฎเหล็ก Preposition &amp; Articles</h3>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1 leading-relaxed">
+              <li>• หลัง Preposition (<span class="font-mono text-[var(--foreground)]">in, on, at, for, of, by, without</span>) ต้องตามด้วย <strong class="text-[var(--foreground)]">V.ing หรือ Noun</strong></li>
+              <li>• <strong class="text-[var(--foreground)]">in</strong> หน้าเดือน/ปี · <strong class="text-[var(--foreground)]">on</strong> หน้าวัน/วันที่ · <strong class="text-[var(--foreground)]">at</strong> หน้าเวลา</li>
+              <li>• <strong class="text-[var(--foreground)]">a/an</strong> ดูที่เสียงขึ้นต้น (เช่น <span class="font-mono text-[var(--foreground)]">an honest</span>)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Phrasal Verbs -->
+        <section>
+          <h3 class="text-sm font-bold mb-2 flex items-center gap-1.5">
+            <span class="tint-warning px-2 py-0.5 rounded text-xs">3</span>
+            กลุ่ม Phrasal Verbs ออกซ้ำบ่อย
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="surface-subtle rounded-lg p-2"><div class="font-bold">pass away</div><div class="text-[var(--muted-foreground)]">เสียชีวิต</div></div>
+            <div class="surface-subtle rounded-lg p-2"><div class="font-bold">pass out</div><div class="text-[var(--muted-foreground)]">เป็นลม หมดสติ</div></div>
+            <div class="surface-subtle rounded-lg p-2"><div class="font-bold">break up</div><div class="text-[var(--muted-foreground)]">เลิกกัน</div></div>
+            <div class="surface-subtle rounded-lg p-2"><div class="font-bold">run into</div><div class="text-[var(--muted-foreground)]">บังเอิญเจอ</div></div>
+            <div class="surface-subtle rounded-lg p-2"><div class="font-bold">put off</div><div class="text-[var(--muted-foreground)]">เลื่อนออกไป</div></div>
+            <div class="surface-subtle rounded-lg p-2"><div class="font-bold">call off</div><div class="text-[var(--muted-foreground)]">ยกเลิก</div></div>
+            <div class="surface-subtle rounded-lg p-2"><div class="font-bold">turn down</div><div class="text-[var(--muted-foreground)]">ปฏิเสธ / ลดเสียง</div></div>
+            <div class="surface-subtle rounded-lg p-2"><div class="font-bold">run out of</div><div class="text-[var(--muted-foreground)]">หมด / ไม่เหลือ</div></div>
+          </div>
+        </section>
+
+        <!-- Exam Room Reminder -->
+        <div class="tint-warning rounded-xl p-3 text-xs leading-relaxed">
+          <strong>คำเตือนสำคัญวันสอบจริง:</strong> ห้ามลืมฝนรหัสนักศึกษาให้ครบถ้วน! พาร์ท Listening จะเปิดเสียงก่อนและไม่สามารถย้อนกลับได้ ส่วนข้อเขียน 80 ข้อ (32%) แนะนำให้เก็บ <em>Conversation</em> และ <em>Structure</em> ก่อนเพื่อให้มีเวลาเหลือเต็มที่กับ <em>Reading</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Navigator Drawer/Modal -->
+  <div id="modal-nav" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background:rgba(0,0,0,0.52);">
+    <div class="surface-card w-full sm:max-w-xl max-h-[85vh] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl fade-in">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold">ผังข้อสอบ (Question Navigator)</h2>
+          <p id="nav-summary" class="text-xs text-[var(--muted-foreground)]">แตะเลขข้อเพื่อข้ามไปยังข้อนั้นทันที</p>
+        </div>
+        <button id="btn-close-nav" class="btn-ghost w-8 h-8 rounded-lg flex items-center justify-center text-sm" aria-label="ปิด">✕</button>
+      </div>
+      <div id="nav-grid-body" class="p-4 overflow-y-auto space-y-4"></div>
+      <div class="px-4 py-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded inline-block border border-[var(--border)]"></span> ยังไม่ทำ</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded inline-block" style="background:color-mix(in srgb,var(--primary) 25%,var(--card));border:1px solid var(--primary);"></span> ตอบแล้ว</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--warning);"></span> ปักธง</span>
+        </div>
+        <button id="btn-nav-submit" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">ส่งข้อสอบและตรวจคะแนน</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // 1. EXAM METADATA, AUDIO TRACKS & READING PASSAGES
+    // =========================================================================
+    const PART_ORDER = ["L", "C", "S", "V", "R"];
+    const PARTS = {
+      L: {
+        id: "L",
+        order: 1,
+        name: "Listening",
+        th: "การฟังเสียงพูด (TTS)",
+        count: 20,
+        colorVar: "var(--chart-5)",
+        desc: "เสียงพูดภาษาอังกฤษจริง (เลือกสำเนียง US/UK และความเร็วได้) ครบทั้งถาม-ตอบสั้น บทสนทนา และประกาศ",
+        instr: "Listen carefully to the audio clip and choose the best answer."
+      },
+      C: {
+        id: "C",
+        order: 2,
+        name: "Conversation",
+        th: "บทสนทนาในชีวิตประจำวัน",
+        count: 20,
+        colorVar: "var(--chart-1)",
+        desc: "พาร์ทช่วยชีวิต เน้นถามสารทุกข์สุกดิบ นัดหมาย คุยเรื่องงาน และสำนวนตอบรับ",
+        instr: "Choose the most appropriate expression to complete each conversation."
+      },
+      S: {
+        id: "S",
+        order: 3,
+        name: "Structure",
+        th: "ไวยากรณ์ & โครงสร้างประโยค",
+        count: 20,
+        colorVar: "var(--chart-2)",
+        desc: "รหัสลับ 6 หัวใจ Tense, โฟกัสคำหน้า-หลังช่องว่าง และกฎเหล็ก Preposition & Articles",
+        instr: "Choose the word or phrase that best completes the sentence grammatically."
+      },
+      V: {
+        id: "V",
+        order: 4,
+        name: "Vocabulary",
+        th: "คำศัพท์ & Phrasal Verbs",
+        count: 15,
+        colorVar: "var(--chart-3)",
+        desc: "กลุ่ม Phrasal Verbs ออกซ้ำ (pass away, pass out, break up, run into ฯลฯ) และศัพท์บริบท",
+        instr: "Choose the word or phrasal verb that best fits the meaning of each sentence."
+      },
+      R: {
+        id: "R",
+        order: 5,
+        name: "Reading",
+        th: "การอ่านจับใจความ",
+        count: 25,
+        colorVar: "var(--chart-4)",
+        desc: "บทความ 5 เรื่อง (ประกาศ มข., อีเมลงาน, สุขภาพการเรียน, เกษตรแนวตั้ง, รีวิวสินค้า)",
+        instr: "Read the passage carefully and choose the best answer for each question."
+      }
+    };
+
+    const AUDIO_TRACKS = {
+      t1: {
+        title: "Track 1 • Short Question (Campus Directions)",
+        category: "Section A: Short Statement & Response",
+        lines: [
+          { speaker: "Woman", role: "female", text: "Excuse me, could you tell me where the International Relations Office is?" }
+        ]
+      },
+      t2: {
+        title: "Track 2 • Short Question (Office Hours)",
+        category: "Section A: Short Statement & Response",
+        lines: [
+          { speaker: "Man", role: "male", text: "Do you know if Professor Narong is holding office hours this afternoon?" }
+        ]
+      },
+      t3: {
+        title: "Track 3 • Short Question (Laptop Repair)",
+        category: "Section A: Short Statement & Response",
+        lines: [
+          { speaker: "Woman", role: "female", text: "How long will it take to repair my laptop screen?" }
+        ]
+      },
+      t4: {
+        title: "Track 4 • Short Question (Seating Preference)",
+        category: "Section A: Short Statement & Response",
+        lines: [
+          { speaker: "Man", role: "male", text: "Would you rather sit near the window or closer to the air conditioner?" }
+        ]
+      },
+      t5: {
+        title: "Track 5 • Short Question (Online Submission)",
+        category: "Section A: Short Statement & Response",
+        lines: [
+          { speaker: "Woman", role: "female", text: "Didn't you submit the scholarship form online last night?" }
+        ]
+      },
+      t6: {
+        title: "Track 6 • Dialogue: Booking a Group Study Room",
+        category: "Section B: Short Conversation (Q6–Q8)",
+        lines: [
+          { speaker: "Woman", role: "female", text: "Hi, I'd like to reserve a group study room for five students this Thursday afternoon." },
+          { speaker: "Man", role: "male", text: "Let me check the system. Room 204 is booked until 2:00 p.m., but it's available from 2:00 to 4:00." },
+          { speaker: "Woman", role: "female", text: "Actually, one of our teammates has a lab until 2:30. Could we take it from 3:00 to 5:00 instead?" },
+          { speaker: "Man", role: "male", text: "Sure, Room 204 is open then too. Just bring at least three student ID cards to the counter ten minutes before your slot to collect the key." },
+          { speaker: "Woman", role: "female", text: "Got it. Does the room have a whiteboard and markers?" },
+          { speaker: "Man", role: "male", text: "Yes, the whiteboard is inside, and you can borrow markers right here when you pick up the key." }
+        ]
+      },
+      t7: {
+        title: "Track 7 • Dialogue: Preparing for an Interview",
+        category: "Section B: Short Conversation (Q9–Q11)",
+        lines: [
+          { speaker: "Man", role: "male", text: "Hey Mali, you look dressed up today. Do you have a presentation?" },
+          { speaker: "Woman", role: "female", text: "No, I have an online internship interview with a logistics company at 1:30." },
+          { speaker: "Man", role: "male", text: "Oh, good luck! Are you doing it from your dorm?" },
+          { speaker: "Woman", role: "female", text: "I planned to, but the Wi-Fi in my dorm has been unstable all morning. So I reserved a quiet booth at the Career Center." },
+          { speaker: "Man", role: "male", text: "Smart move. Have you tested your microphone and camera?" },
+          { speaker: "Woman", role: "female", text: "Yes, I just checked them five minutes ago. Now I'm just grabbing a bottle of water before heading over." }
+        ]
+      },
+      t8: {
+        title: "Track 8 • Dialogue: Project Slides & Lunch",
+        category: "Section B: Short Conversation (Q12–Q14)",
+        lines: [
+          { speaker: "Woman", role: "female", text: "Are you ready for our marketing presentation tomorrow morning?" },
+          { speaker: "Man", role: "male", text: "Almost. I finished the financial charts, but I'm still waiting for Ploy to send the customer survey results." },
+          { speaker: "Woman", role: "female", text: "She messaged our group chat ten minutes ago—she already uploaded them to the shared drive." },
+          { speaker: "Man", role: "male", text: "Oh, great! I had my phone on silent during lecture. Let's grab a quick lunch at the cafeteria and combine our slides right after." },
+          { speaker: "Woman", role: "female", text: "Sounds good, though let's avoid the noodle stall—the line is huge at noon." }
+        ]
+      },
+      t9: {
+        title: "Track 9 • Airport Gate Change Announcement",
+        category: "Section C: Short Announcement (Q15–Q17)",
+        lines: [
+          { speaker: "Announcer", role: "female", text: "Attention all passengers traveling on Flight ThaiSky 418 to Bangkok. Please note a gate change for today's departure." },
+          { speaker: "Announcer", role: "female", text: "Due to scheduled aircraft maintenance, Flight 418 will now depart from Gate 7 instead of Gate 3. Boarding will begin at 4:40 p.m., which is twenty minutes later than originally printed on your boarding pass." },
+          { speaker: "Announcer", role: "female", text: "Passengers requiring wheelchair assistance or traveling with young children are invited to board first. Please have your boarding pass and photo ID ready at the gate. Thank you for your patience." }
+        ]
+      },
+      t10: {
+        title: "Track 10 • KKU Career Fair Welcome Talk",
+        category: "Section C: Short Talk (Q18–Q20)",
+        lines: [
+          { speaker: "Host", role: "male", text: "Good morning, everyone, and welcome to the Khon Kaen University Annual Career Fair. Today, over sixty employers from engineering, healthcare, finance, and hospitality are waiting to meet you in the Golden Jubilee Convention Hall." },
+          { speaker: "Host", role: "male", text: "Before you visit the booths, please stop by the registration desk near the main entrance to collect your digital name badge. Between 10:30 a.m. and noon, HR specialists will offer free ten-minute resume reviews in Room B2 on the second floor—no advance booking is required." },
+          { speaker: "Host", role: "male", text: "Finally, remember to scan the QR code on the exit banner before leaving so you can receive your attendance certificate by email." }
+        ]
+      }
+    };
+
+    const PASSAGES = {
+      p1: {
+        title: "Passage 1 • Campus Shuttle Schedule Update",
+        category: "University Notice",
+        paragraphs: [
+          "To: All Students and Staff at Khon Kaen University — Starting on Monday, 15 June, the Green Line campus shuttle will operate on an extended schedule to reduce traffic congestion near the Science Complex and the Central Library.",
+          "On weekdays, buses will depart every 10 minutes between 7:00 a.m. and 9:00 a.m., and every 15 minutes from 9:00 a.m. until 6:30 p.m. After 6:30 p.m., a night loop will run every 25 minutes until 9:00 p.m. Weekend service remains unchanged, running every 30 minutes from 8:00 a.m. to 5:00 p.m.",
+          "Please note that Stop 4 (behind the Student Union) will be closed temporarily until 30 June for pavement repair. Passengers who normally board at Stop 4 should walk 120 meters east to Stop 5 beside the Campus Bookstore. Live bus locations can be tracked free of charge through the KKU Transit mobile app."
+        ]
+      },
+      p2: {
+        title: "Passage 2 • Office Hybrid-Work & Energy Policy",
+        category: "Internal Memo",
+        paragraphs: [
+          "From: Operations Director, Mekong Tech Solutions — Following our three-month pilot program, management has decided to make our hybrid-work arrangement permanent beginning next quarter. Full-time employees in administrative and design teams may work remotely on Tuesdays and Thursdays, while Mondays, Wednesdays, and Fridays remain in-office collaboration days.",
+          "The pilot revealed two clear benefits: employee commuting stress dropped noticeably, and electricity consumption on our fourth floor fell by 18 percent. To build on these savings, we ask staff working in the office to power down monitors completely before leaving rather than leaving them in sleep mode.",
+          "Employees who prefer to work at the office five days a week are still welcome to do so; however, they must reserve a desk through the intranet portal by 4:00 p.m. on the previous day so the facilities team can adjust air-conditioning zones efficiently."
+        ]
+      },
+      p3: {
+        title: "Passage 3 • Why Short Breaks Beat Marathon Studying",
+        category: "Health & Learning",
+        paragraphs: [
+          "Many university students assume that studying for four uninterrupted hours produces better exam scores than taking regular pauses. However, cognitive psychologists consistently find that mental fatigue builds quietly after about 45 to 50 minutes of intense concentration, causing reading speed and recall accuracy to decline.",
+          "In a recent study of 180 undergraduates preparing for language tests, learners who took a five-minute screen-free break every 45 minutes scored 14 percent higher on delayed retention quizzes than peers who studied straight through. Notably, students who spent their five-minute breaks scrolling through social media showed almost no improvement compared with the non-break group.",
+          "Researchers explain that brief physical movement—such as standing up, stretching, or walking to get water—allows the brain to consolidate newly encoded memories. In contrast, checking notifications keeps the prefrontal cortex overloaded with fresh stimuli, preventing it from resting."
+        ]
+      },
+      p4: {
+        title: "Passage 4 • Vertical Farming in Urban Southeast Asia",
+        category: "Environment & Technology",
+        paragraphs: [
+          "As cities across Southeast Asia expand rapidly, fertile farmland near urban centers is shrinking. Vertical farming—the practice of growing leafy greens and herbs in vertically stacked indoor trays—has emerged as a promising supplement to conventional agriculture.",
+          "Because vertical farms circulate nutrient-rich water in closed hydroponic loops, they use up to 90 percent less water than open-field farms and eliminate agricultural runoff. Controlled LED lighting and climate sensors also shield crops from droughts, floods, and unexpected heatwaves, enabling year-round harvests within kilometers of supermarkets.",
+          "Despite these advantages, high electricity costs for artificial lighting and cooling remain a major obstacle, especially in tropical climates. Most analysts agree that vertical farms will not replace traditional rice or grain fields anytime soon; instead, they are most viable for fast-growing, high-value produce such as basil, lettuce, and microgreens."
+        ]
+      },
+      p5: {
+        title: "Passage 5 • Consumer Guide: Comparing Three Study Lamps",
+        category: "Product Comparison",
+        paragraphs: [
+          "Choosing the right desk lamp can reduce eye strain during late-night exam preparation. Our testing lab evaluated three popular LED models priced under 1,500 baht: the BrightBeam S1 (790 baht), the Lumina Pro (1,190 baht), and the EcoArc Flex (1,450 baht).",
+          "The BrightBeam S1 is the lightest and most portable option, featuring a foldable arm and USB-C charging, though its battery lasts only three hours at maximum brightness. The Lumina Pro plugs directly into a wall outlet and offers five color-temperature presets—including a warm reading mode—making it the best all-around value for dorm desks.",
+          "Finally, the EcoArc Flex includes an automatic ambient-light sensor that adjusts brightness as room lighting changes, plus a built-in wireless charging pad on its base. While testers praised its glare-free beam, its heavy metal base takes up considerable desk space, which may not suit students with compact study tables."
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. 100 ORIGINAL KEPT / KEPT-X QUESTIONS (L:20, C:20, S:20, V:15, R:25)
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== PART 1: LISTENING (Q1–Q20) ====================
+      {
+        id: 1, part: "L", tid: "t1", skill: "Listening: Short Response",
+        q: "Listen to the question and choose the most appropriate response.",
+        choices: [
+          "It's on the third floor of the Administration Building.",
+          "It closes every weekday at 4:30 p.m.",
+          "Yes, I have met the international students.",
+          "The registration fee is five hundred baht."
+        ],
+        ans: 0,
+        tag: "Listening: จับ Wh-word (Where)",
+        cues: ["where the International Relations Office is"],
+        hint: "จับคำถามสำคัญคำแรกในประโยคเสียง: ผู้พูดถาม \"Where...\" (ที่ไหน) → เลือกคำตอบที่ระบุ \"สถานที่/ชั้น/อาคาร\"",
+        exp: "เสียงพูดถามว่า \"...where the International Relations Office is?\" (สำนักงานวิเทศสัมพันธ์อยู่ที่ไหน) คำตอบที่ตรงที่สุดจึงต้องบอกตำแหน่งสถานที่ คือ \"It's on the third floor of the Administration Building.\""
+      },
+      {
+        id: 2, part: "L", tid: "t2", skill: "Listening: Short Response",
+        q: "Listen to the question and choose the most appropriate response.",
+        choices: [
+          "His office is next to the chemistry lab.",
+          "He canceled them today because he's attending a conference.",
+          "No, I haven't bought the textbook yet.",
+          "The semester starts on the first Monday of June."
+        ],
+        ans: 1,
+        tag: "Listening: Yes/No + เหตุผล",
+        cues: ["holding office hours this afternoon"],
+        hint: "ผู้พูดถามว่าอาจารย์ณรงค์มีชั่วโมงให้คำปรึกษาบ่ายนี้ไหม (Do you know if...) — เลือกคำตอบที่ตอบตรงประเด็นเรื่องชั่วโมงพบอาจารย์วันนี้",
+        exp: "คำถามคือ \"Do you know if Professor Narong is holding office hours this afternoon?\" คำตอบที่เป็นธรรมชาติที่สุดคือแจ้งว่าอาจารย์ยกเลิกวันนี้เพราะติดงานประชุม (He canceled them today...)"
+      },
+      {
+        id: 3, part: "L", tid: "t3", skill: "Listening: Short Response",
+        q: "Listen to the question and choose the most appropriate response.",
+        choices: [
+          "About two business days, once the replacement part arrives.",
+          "It's 14 inches wide and very lightweight.",
+          "Yes, the repair shop is across from the library.",
+          "You should back up your files every month."
+        ],
+        ans: 0,
+        tag: "Listening: จับ Wh-word (How long)",
+        cues: ["How long"],
+        hint: "ดักฟังคำขึ้นต้น \"How long...\" (ใช้เวลานานแค่ไหน) → ตัดข้อที่ตอบขนาด/สถานที่ออก เหลือข้อที่บอก \"ระยะเวลา\"",
+        exp: "\"How long will it take...?\" ถามระยะเวลาในการซ่อมหน้าจอโน้ตบุ๊ก คำตอบที่ตรงคำถามคือ \"About two business days...\" (ประมาณ 2 วันทำการ)"
+      },
+      {
+        id: 4, part: "L", tid: "t4", skill: "Listening: Short Response",
+        q: "Listen to the question and choose the most appropriate response.",
+        choices: [
+          "Yes, I opened the window an hour ago.",
+          "By the window, please. I get cold easily.",
+          "The air conditioner was installed last summer.",
+          "There are twenty seats in this classroom."
+        ],
+        ans: 1,
+        tag: "Listening: คำถามเลือก A or B",
+        cues: ["near the window or closer to the air conditioner"],
+        hint: "คำถาม \"Would you rather ... or ...?\" ให้เลือกอย่างใดอย่างหนึ่ง (ห้ามตอบ Yes/No!) — เลือกข้อที่ระบุตัวเลือกที่ต้องการพร้อมเหตุผล",
+        exp: "คำถามแบบให้เลือก \"near the window or closer to the air conditioner\" ต้องเลือกอย่างใดอย่างหนึ่ง คำตอบคือ \"By the window, please. I get cold easily.\""
+      },
+      {
+        id: 5, part: "L", tid: "t5", skill: "Listening: Short Response",
+        q: "Listen to the question and choose the most appropriate response.",
+        choices: [
+          "I tried to, but the website was down for maintenance.",
+          "The scholarship covers tuition for two semesters.",
+          "No, I prefer studying in the morning.",
+          "Please print your student ID card in color."
+        ],
+        ans: 0,
+        tag: "Listening: คำถามเชิงประหลาดใจ (Didn't you)",
+        cues: ["submit the scholarship form online last night"],
+        hint: "ผู้พูดถามว่า \"เมื่อคืนไม่ได้ส่งใบสมัครทุนออนไลน์หรอกเหรอ?\" — ฟังหาคำตอบที่อธิบายเหตุการณ์เมื่อคืนตอนพยายามส่งแบบฟอร์ม",
+        exp: "\"Didn't you submit the scholarship form online last night?\" คำตอบที่สอดคล้องที่สุดคือ \"I tried to, but the website was down for maintenance.\" (พยายามส่งแล้ว แต่เว็บปิดปรับปรุง)"
+      },
+      {
+        id: 6, part: "L", tid: "t6", skill: "Listening: Short Conversation",
+        q: "What time does the woman finally reserve Room 204?",
+        choices: [
+          "From 1:00 to 3:00 p.m.",
+          "From 2:00 to 4:00 p.m.",
+          "From 2:30 to 4:30 p.m.",
+          "From 3:00 to 5:00 p.m."
+        ],
+        ans: 3,
+        tag: "Listening: ระวังคำเปลี่ยนใจ (Actually / instead)",
+        cues: ["Could we take it from 3:00 to 5:00 instead?"],
+        hint: "ระวังกับดักตัวเลขแรก! เจ้าหน้าที่เสนอ 2:00–4:00 ก่อน แต่ผู้หญิงพูดคำว่า \"Actually... instead\" เพื่อเปลี่ยนเวลา — จับเวลาสุดท้าย!",
+        exp: "แม้เจ้าหน้าที่จะเสนอ 2:00–4:00 p.m. ก่อน แต่ผู้หญิงขอเปลี่ยนเป็น \"from 3:00 to 5:00 instead\" และเจ้าหน้าที่ยืนยันว่าว่าง จึงจองช่วง 3:00–5:00 p.m."
+      },
+      {
+        id: 7, part: "L", tid: "t6", skill: "Listening: Short Conversation",
+        q: "Why does the woman reject the earlier time slot?",
+        choices: [
+          "Room 204 does not have a whiteboard at 2:00 p.m.",
+          "One of her teammates has a lab class until 2:30.",
+          "She forgot to bring her student ID card today.",
+          "There are only three students in her study group."
+        ],
+        ans: 1,
+        tag: "Listening: จับเหตุผล (Why)",
+        cues: ["one of our teammates has a lab until 2:30"],
+        hint: "ฟังเหตุผลหลังคำว่า \"Actually\" ของผู้หญิงว่าเพื่อนร่วมทีมติดอะไรจนถึงกี่โมง",
+        exp: "ผู้หญิงให้เหตุผลชัดเจนว่า \"one of our teammates has a lab until 2:30\" (เพื่อนร่วมทีมคนหนึ่งมีเรียนแล็บถึงบ่ายสองครึ่ง)"
+      },
+      {
+        id: 8, part: "L", tid: "t6", skill: "Listening: Short Conversation",
+        q: "What must the students bring to the counter to collect the room key?",
+        choices: [
+          "A printed reservation email",
+          "Their own whiteboard markers",
+          "At least three student ID cards",
+          "A deposit of fifty baht"
+        ],
+        ans: 2,
+        tag: "Listening: จับเงื่อนไข & ตัวเลข",
+        cues: ["bring at least three student ID cards to the counter"],
+        hint: "ดักฟังประโยคคำแนะนำของเจ้าหน้าที่ชายที่ขึ้นต้นว่า \"Just bring...\"",
+        exp: "เจ้าหน้าที่บอกชัดเจนว่า \"Just bring at least three student ID cards to the counter ten minutes before your slot to collect the key.\""
+      },
+      {
+        id: 9, part: "L", tid: "t7", skill: "Listening: Short Conversation",
+        q: "Why is Mali dressed formally today?",
+        choices: [
+          "She is giving a marketing presentation in class.",
+          "She has an online internship interview at 1:30.",
+          "She is working a part-time shift at the Career Center.",
+          "She is taking graduation photos with friends."
+        ],
+        ans: 1,
+        tag: "Listening: ระวังคำถามหลอก (No, ...)",
+        cues: ["No, I have an online internship interview with a logistics company at 1:30."],
+        hint: "ผู้ชายเดาว่าเธอมีพรีเซนต์ แต่เธอตอบปฏิเสธ (\"No, ...\") แล้วบอกเหตุผลจริง — ฟังประโยคหลัง \"No\" ให้ชัด!",
+        exp: "ผู้ชายทักว่ามีพรีเซนต์ใช่ไหม แต่มะลิปฏิเสธและบอกว่า \"I have an online internship interview with a logistics company at 1:30.\""
+      },
+      {
+        id: 10, part: "L", tid: "t7", skill: "Listening: Short Conversation",
+        q: "Why did Mali decide NOT to take the interview from her dorm?",
+        choices: [
+          "Her roommate is sleeping in the room.",
+          "Her laptop camera is broken.",
+          "The Wi-Fi in her dorm has been unstable all morning.",
+          "The logistics company requires an in-person visit."
+        ],
+        ans: 2,
+        tag: "Listening: จับคำเชื่อมขัดแย้ง (but)",
+        cues: ["the Wi-Fi in my dorm has been unstable all morning"],
+        hint: "ฟังประโยค \"I planned to, but...\" ของมะลิ เพื่อจับปัญหาที่เกิดในหอพัก",
+        exp: "มะลิบอกว่าตั้งใจจะสัมภาษณ์ที่หอพัก แต่ \"the Wi-Fi in my dorm has been unstable all morning\" จึงไปจองห้องที่ Career Center แทน"
+      },
+      {
+        id: 11, part: "L", tid: "t7", skill: "Listening: Short Conversation",
+        q: "What will Mali do right before heading to the Career Center?",
+        choices: [
+          "Test her microphone and camera",
+          "Print her resume at the library",
+          "Get a bottle of water",
+          "Call the logistics company to reschedule"
+        ],
+        ans: 2,
+        tag: "Listening: จับประโยคสุดท้าย",
+        cues: ["Now I'm just grabbing a bottle of water before heading over."],
+        hint: "ฟังประโยคสุดท้ายของบทสนทนา — เธอเช็กไมค์กับกล้องเสร็จไปเมื่อ 5 นาทีก่อนแล้ว ตอนนี้กำลังจะทำอะไรต่อ?",
+        exp: "ประโยคท้ายมะลิบอกว่า \"Now I'm just grabbing a bottle of water before heading over.\" (กำลังจะไปซื้อ/หยิบน้ำดื่มก่อนเดินไป)"
+      },
+      {
+        id: 12, part: "L", tid: "t8", skill: "Listening: Short Conversation",
+        q: "Which part of the presentation has the man already completed?",
+        choices: [
+          "The customer survey results",
+          "The financial charts",
+          "The final combined slide deck",
+          "The introduction script"
+        ],
+        ans: 1,
+        tag: "Listening: แยกเสร็จแล้ว vs รออยู่",
+        cues: ["I finished the financial charts"],
+        hint: "แยกให้ออกระหว่างสิ่งที่ผู้ชาย \"finished\" (ทำเสร็จแล้ว) กับสิ่งที่กำลัง \"waiting for\" (ยังรอจากพลอย)",
+        exp: "ผู้ชายพูดว่า \"I finished the financial charts, but I'm still waiting for Ploy to send the customer survey results.\""
+      },
+      {
+        id: 13, part: "L", tid: "t8", skill: "Listening: Short Conversation",
+        q: "Why didn't the man see Ploy's message in the group chat?",
+        choices: [
+          "His phone battery died earlier.",
+          "He had his phone on silent during lecture.",
+          "He lost access to the shared drive.",
+          "He was eating lunch at the noodle stall."
+        ],
+        ans: 1,
+        tag: "Listening: จับเหตุผล",
+        cues: ["I had my phone on silent during lecture."],
+        hint: "ฟังคำอธิบายของผู้ชายหลังจากรู้ว่าพลอยส่งไฟล์เข้ากลุ่มแล้วเมื่อ 10 นาทีก่อน",
+        exp: "ผู้ชายอธิบายว่า \"I had my phone on silent during lecture.\" (ปิดเสียงมือถือไว้ตอนเข้าเรียนเลกเชอร์)"
+      },
+      {
+        id: 14, part: "L", tid: "t8", skill: "Listening: Short Conversation",
+        q: "What do the speakers plan to do right after lunch?",
+        choices: [
+          "Order noodles for Ploy",
+          "Attend an afternoon lecture",
+          "Combine their presentation slides",
+          "Conduct another customer survey"
+        ],
+        ans: 2,
+        tag: "Listening: แผนการถัดไป",
+        cues: ["combine our slides right after"],
+        hint: "จับคำชวน \"Let's grab a quick lunch ... and ... right after\" ของผู้ชาย",
+        exp: "ผู้ชายชวนกินข้าวกลางวันเร็วๆ ที่โรงอาหาร แล้ว \"combine our slides right after\" (รวมสไลด์นำเสนอด้วยกันทันทีหลังมื้อเที่ยง)"
+      },
+      {
+        id: 15, part: "L", tid: "t9", skill: "Listening: Announcements & Talks",
+        q: "What is the main purpose of this announcement?",
+        choices: [
+          "To announce that Flight 418 has been canceled",
+          "To inform passengers of a gate change and updated boarding time",
+          "To ask a missing passenger to report to Gate 3",
+          "To offer free meal vouchers for delayed flights"
+        ],
+        ans: 1,
+        tag: "Listening: จับใจความประกาศ",
+        cues: ["note a gate change for today's departure", "Boarding will begin at 4:40 p.m."],
+        hint: "ฟังประโยคเปิดของประกาศ (\"Please note...\") — เที่ยวบินไม่ได้ยกเลิก แต่เปลี่ยนแปลง 2 อย่างคือประตูขึ้นเครื่องและเวลาขึ้นเครื่อง",
+        exp: "ประกาศแจ้งการเปลี่ยนประตูขึ้นเครื่อง (gate change) และแจ้งเวลาเรียกขึ้นเครื่องใหม่ที่ช้าลง 20 นาที (ไม่ได้ยกเลิกเที่ยวบิน)"
+      },
+      {
+        id: 16, part: "L", tid: "t9", skill: "Listening: Announcements & Talks",
+        q: "From which gate will Flight ThaiSky 418 now depart?",
+        choices: ["Gate 3", "Gate 4", "Gate 7", "Gate 20"],
+        ans: 2,
+        tag: "Listening: กับดักเลขเดิม vs เลขใหม่",
+        cues: ["depart from Gate 7 instead of Gate 3"],
+        hint: "ระวัง \"Gate X instead of Gate Y\"! เลขที่อยู่หน้าคำว่า \"instead of\" คือประตูใหม่ที่ต้องไป",
+        exp: "ประกาศระบุชัดว่า \"will now depart from Gate 7 instead of Gate 3\" (เปลี่ยนไปออกที่ Gate 7 แทน Gate 3)"
+      },
+      {
+        id: 17, part: "L", tid: "t9", skill: "Listening: Announcements & Talks",
+        q: "Who is invited to board the plane first?",
+        choices: [
+          "Passengers seated in the back rows",
+          "Frequent-flyer loyalty members only",
+          "Passengers needing wheelchair assistance or traveling with young children",
+          "Passengers with no carry-on luggage"
+        ],
+        ans: 2,
+        tag: "Listening: จับรายละเอียดกลุ่มคน",
+        cues: ["Passengers requiring wheelchair assistance or traveling with young children are invited to board first."],
+        hint: "ดักฟังคำว่า \"invited to board first\" ในช่วงท้ายของประกาศ",
+        exp: "ประกาศเชิญผู้โดยสารที่ต้องการรถเข็นหรือเดินทางพร้อมเด็กเล็ก (wheelchair assistance or traveling with young children) ขึ้นเครื่องก่อน"
+      },
+      {
+        id: 18, part: "L", tid: "t10", skill: "Listening: Announcements & Talks",
+        q: "Where should students go first to collect their digital name badge?",
+        choices: [
+          "Room B2 on the second floor",
+          "The registration desk near the main entrance",
+          "The exit banner outside the hall",
+          "Any employer booth inside the hall"
+        ],
+        ans: 1,
+        tag: "Listening: จับลำดับขั้นตอน (Before...)",
+        cues: ["stop by the registration desk near the main entrance to collect your digital name badge"],
+        hint: "ดักฟังประโยค \"Before you visit the booths, please stop by...\"",
+        exp: "ผู้บรรยายแนะนำว่าก่อนเดินชมบูธให้แวะรับป้ายชื่อดิจิทัลที่ \"the registration desk near the main entrance\""
+      },
+      {
+        id: 19, part: "L", tid: "t10", skill: "Listening: Announcements & Talks",
+        q: "What is true about the resume reviews in Room B2?",
+        choices: [
+          "Students must reserve a slot one day in advance.",
+          "Each session lasts thirty minutes and costs 100 baht.",
+          "They are free and require no advance booking.",
+          "They are open only to engineering students."
+        ],
+        ans: 2,
+        tag: "Listening: จับเงื่อนไขสำคัญ",
+        cues: ["offer free ten-minute resume reviews in Room B2", "no advance booking is required"],
+        hint: "ฟังรายละเอียดเกี่ยวกับ Room B2 ระหว่าง 10:30 น. ถึงเที่ยง — มีค่าใช้จ่ายไหม และต้องจองล่วงหน้าไหม?",
+        exp: "ในประกาศระบุชัดว่าตรวจเรซูเม่ฟรีคนละ 10 นาที (free ten-minute resume reviews) และไม่ต้องจองล่วงหน้า (no advance booking is required)"
+      },
+      {
+        id: 20, part: "L", tid: "t10", skill: "Listening: Announcements & Talks",
+        q: "How will attendees receive their attendance certificate?",
+        choices: [
+          "By picking up a printed copy at Room B2",
+          "By email after scanning the QR code on the exit banner",
+          "By submitting their resume to at least three employers",
+          "By calling the Career Center the following week"
+        ],
+        ans: 1,
+        tag: "Listening: จับประโยคสรุป (Finally)",
+        cues: ["scan the QR code on the exit banner before leaving so you can receive your attendance certificate by email"],
+        hint: "ฟังคำสัญญาณ \"Finally\" ตอนท้ายคลิปว่าจะได้รับเกียรติบัตรเข้าร่วมงานทางช่องทางใด",
+        exp: "ช่วงท้ายผู้บรรยายบอกว่าให้สแกน QR code ที่ป้ายทางออกก่อนกลับเพื่อรับเกียรติบัตรทางอีเมล (by email)"
+      },
+
+      // ==================== PART 2: CONVERSATION (Q21–Q40) ====================
+      {
+        id: 21, part: "C", skill: "ทักทาย & สารทุกข์สุกดิบ",
+        q: "Nida: Hi, Ton! I haven't seen you since last semester. How have you been?\nTon: _____",
+        choices: [
+          "I've been keeping busy with my senior project, thanks. And you?",
+          "I went to the library at nine o'clock yesterday.",
+          "Yes, I have seen that movie twice already.",
+          "It's about twenty minutes from the main gate."
+        ],
+        ans: 0,
+        tag: "บริบททักทาย",
+        cues: ["How have you been?"],
+        hint: "สังเกตคำถาม \"How have you been?\" (ช่วงนี้เป็นอย่างไรบ้าง) — ต้องตอบอัปเดตชีวิตช่วงที่ผ่านมาและถามกลับอย่างเป็นกันเอง",
+        exp: "\"How have you been?\" ใช้ถามสารทุกข์สุกดิบหลังไม่ได้เจอกันนาน คำตอบที่เป็นธรรมชาติที่สุดคืออัปเดตชีวิตช่วงนี้ (I've been keeping busy...) พร้อมถามกลับ \"And you?\""
+      },
+      {
+        id: 22, part: "C", skill: "ทักทาย & สารทุกข์สุกดิบ",
+        q: "Ploy: You look exhausted today. Did you stay up late again?\nMint: _____ I had to finish my lab report before 8 a.m.",
+        choices: [
+          "Congratulations on your new job!",
+          "I'm afraid so. I barely got three hours of sleep.",
+          "Never mind, it wasn't very expensive.",
+          "That's a great idea. Let's meet at noon."
+        ],
+        ans: 1,
+        tag: "บริบทชีวิตประจำวัน",
+        cues: ["look exhausted", "Did you stay up late"],
+        hint: "ผู้พูด A ทักว่าดูเหนื่อยและถามว่านอนดึกอีกแล้วใช่ไหม และ B เสริมว่าต้องส่งรายงานตอน 8 โมง — เลือกสำนวนยอมรับแบบสุภาพ/เป็นธรรมชาติ",
+        exp: "\"I'm afraid so.\" แปลว่า \"เกรงว่าจะเป็นอย่างนั้นแหละ / ใช่เลย\" ใช้ตอบรับในเรื่องที่ไม่ค่อยดีนัก (นอนน้อย/เหนื่อย) สอดคล้องกับประโยคต่อมาว่านอนไปแค่ 3 ชั่วโมง"
+      },
+      {
+        id: 23, part: "C", skill: "ทักทาย & สารทุกข์สุกดิบ",
+        q: "Bank: I heard you passed the KEPT exam with a B2 level! Well done!\nFai: _____",
+        choices: [
+          "I'm sorry to hear that. Hope you feel better.",
+          "Please hold the line while I check.",
+          "Thanks a lot! All those practice tests really paid off.",
+          "No, I haven't booked the exam room yet."
+        ],
+        ans: 2,
+        tag: "สำนวนตอบรับคำชม",
+        cues: ["passed the KEPT exam", "Well done!"],
+        hint: "เพื่อนกำลังแสดงความยินดี (\"Well done!\") — ต้องเลือกคำตอบที่แสดงความขอบคุณและสอดคล้องกับความสำเร็จ",
+        exp: "เมื่อมีคนชมว่า \"Well done!\" การตอบรับที่เหมาะสมคือ \"Thanks a lot!\" และสำนวน \"paid off\" หมายถึง ความพยายามเห็นผลคุ้มค่าแล้ว"
+      },
+      {
+        id: 24, part: "C", skill: "ทักทาย & สารทุกข์สุกดิบ",
+        q: "James: How's your mother doing after her knee surgery?\nKanya: _____ She's already walking around the garden.",
+        choices: [
+          "She's recovering much faster than we expected.",
+          "She works in the accounting department.",
+          "Yes, she prefers taking the morning train.",
+          "I don't think the clinic opens on Sundays."
+        ],
+        ans: 0,
+        tag: "ถามไถ่อาการ",
+        cues: ["How's your mother doing", "already walking"],
+        hint: "ประโยคท้ายบอกว่าแม่เดินในสวนได้แล้ว แปลว่าอาการดีขึ้นมาก — เลือกตัวเลือกที่สื่อถึงการฟื้นตัว",
+        exp: "\"How's ... doing?\" ใช้ถามสารทุกข์สุกดิบหรืออาการป่วย คำตอบ \"She's recovering much faster than we expected.\" (ฟื้นตัวเร็วกว่าที่คาดไว้มาก) รับกับประโยคหลังพอดี"
+      },
+      {
+        id: 25, part: "C", skill: "ทักทาย & สารทุกข์สุกดิบ",
+        q: "Som: Sorry I'm late! The traffic on Mittraphap Road was terrible.\nBeam: _____ We just ordered coffee.",
+        choices: [
+          "You're welcome. Anytime!",
+          "Don't worry about it. You didn't miss much.",
+          "It's on the second floor next to the elevator.",
+          "I'd rather take the bus instead."
+        ],
+        ans: 1,
+        tag: "ตอบรับคำขอโทษ",
+        cues: ["Sorry I'm late", "We just ordered"],
+        hint: "เพื่อนขอโทษที่มาสาย และผู้พูด B บอกว่าเพิ่งสั่งกาแฟเอง (ไม่เป็นไรเลย) — หาสำนวนปลอบ/ตอบรับคำขอโทษ",
+        exp: "\"Don't worry about it.\" ใช้ตอบรับคำขอโทษอย่างเป็นกันเอง หมายถึง ไม่ต้องกังวล/ไม่เป็นไร และ \"You didn't miss much.\" แปลว่า ยังไม่ได้พลาดอะไรไปมาก"
+      },
+      {
+        id: 26, part: "C", skill: "การนัดหมาย & เวลา",
+        q: "Advisor: Would Thursday at 2:00 p.m. work for our thesis consultation?\nStudent: _____ Could we make it 3:30 p.m. instead?",
+        choices: [
+          "Thursday at 2:00 sounds perfect. See you then!",
+          "I have a lab class until 3:00.",
+          "Yes, I have already submitted the thesis.",
+          "I usually take the shuttle bus to campus."
+        ],
+        ans: 1,
+        tag: "บริบทนัดหมาย",
+        cues: ["Would Thursday at 2:00 p.m. work", "make it 3:30 p.m. instead"],
+        hint: "สังเกตประโยคหลังที่ขอเลื่อนเป็น 3:30 p.m. — แสดงว่าเวลา 2:00 p.m. ไม่สะดวกเพราะติดธุระ/เรียน",
+        exp: "ผู้เรียนขอเลื่อนเวลาเป็น 15:30 น. (Could we make it 3:30 p.m. instead?) ดังนั้นประโยคหน้าต้องให้เหตุผลว่าทำไม 14:00 น. ไม่ว่าง ซึ่งคือ \"I have a lab class until 3:00.\""
+      },
+      {
+        id: 27, part: "C", skill: "การนัดหมาย & เวลา",
+        q: "Receptionist: Good morning, Dental Clinic. How may I help you?\nCaller: _____",
+        choices: [
+          "I'd like to reschedule my appointment for next Monday.",
+          "The dentist is very friendly and kind.",
+          "Yes, I brush my teeth twice a day.",
+          "Please leave your bag at the front counter."
+        ],
+        ans: 0,
+        tag: "บริบทนัดหมาย",
+        cues: ["Dental Clinic", "How may I help you?"],
+        hint: "พนักงานคลินิกทันตกรรมรับสายและถามว่าให้ช่วยอะไร — ผู้โทรควรแจ้งจุดประสงค์เกี่ยวกับการนัดหมาย",
+        exp: "\"I'd like to reschedule my appointment...\" (ขอเลื่อนนัดหมายเป็นวันจันทร์หน้า) เป็นประโยคมาตรฐานในการติดต่อคลินิกทางโทรศัพท์"
+      },
+      {
+        id: 28, part: "C", skill: "การนัดหมาย & เวลา",
+        q: "Pim: Let's meet at the food court before the afternoon seminar.\nArt: Sounds good. _____",
+        choices: [
+          "Who wrote that textbook?",
+          "What time should we meet there?",
+          "How much did the seminar cost?",
+          "Where did you buy your backpack?"
+        ],
+        ans: 1,
+        tag: "บริบทนัดหมาย",
+        cues: ["Let's meet", "at the food court"],
+        hint: "มีสถานที่แล้ว (food court) และผู้พูด B ตกลง (Sounds good) — ข้อมูลนัดหมายที่ยังขาดอยู่คือ \"เวลา\"",
+        exp: "เมื่อตกลงสถานที่นัดหมายแล้ว คำถามต่อเนื่องที่สมเหตุสมผลที่สุดคือการถามเวลา \"What time should we meet there?\""
+      },
+      {
+        id: 29, part: "C", skill: "การนัดหมาย & เวลา",
+        q: "Manager: Are you free for a quick briefing before lunch?\nStaff: _____ I'll bring my notebook right over.",
+        choices: [
+          "No, I'm out of the office all week.",
+          "Sorry, I already ate breakfast.",
+          "Sure, give me five minutes to wrap up this email.",
+          "I'm afraid the meeting was canceled yesterday."
+        ],
+        ans: 2,
+        tag: "ตอบรับการนัดหมาย",
+        cues: ["Are you free", "I'll bring my notebook right over"],
+        hint: "ประโยคท้ายบอกว่า \"เดี๋ยวหยิบสมุดไปเดี๋ยวนี้\" แปลว่าตกลง/ว่าง — ตัดตัวเลือกที่ปฏิเสธออกทันที",
+        exp: "\"Sure, give me five minutes to wrap up this email.\" (ได้เลย ขอเวลา 5 นาทีปิดอีเมลนี้ก่อน) แสดงการตอบรับและเชื่อมโยงกับประโยคต่อมาได้ลงตัว"
+      },
+      {
+        id: 30, part: "C", skill: "การนัดหมาย & เวลา",
+        q: "Tanya: Something urgent just came up. I won't be able to make it to dinner tonight.\nNok: _____ Let's catch up next weekend instead.",
+        choices: [
+          "No problem at all. Take care of what you need to do.",
+          "That's wonderful news! I'll order dessert now.",
+          "Why didn't you bring your umbrella?",
+          "You should arrive at least ten minutes early."
+        ],
+        ans: 0,
+        tag: "เลื่อนนัดอย่างสุภาพ",
+        cues: ["won't be able to make it", "next weekend instead"],
+        hint: "เพื่อนขอยกเลิกนัดกะทันหันเพราะมีเรื่องด่วน และ B ชวนเจอกันสัปดาห์หน้าแทน — เลือกคำตอบที่เข้าใจและไม่ถือสา",
+        exp: "\"No problem at all.\" (ไม่มีปัญหาเลย) เป็นการตอบรับอย่างสุภาพและเข้าใจเมื่ออีกฝ่ายจำเป็นต้องยกเลิกนัด"
+      },
+      {
+        id: 31, part: "C", skill: "คุยเรื่องงาน & การเรียน",
+        q: "Supervisor: Have you finished reviewing the quarterly budget report?\nChai: _____ I just need to double-check the final two pages.",
+        choices: [
+          "Almost there.",
+          "Not since last year.",
+          "It's on the top shelf.",
+          "No, I don't drink coffee."
+        ],
+        ans: 0,
+        tag: "คุยเรื่องงาน",
+        cues: ["Have you finished", "just need to double-check the final two pages"],
+        hint: "เหลือแค่ตรวจทาน 2 หน้าสุดท้าย แปลว่า \"ใกล้เสร็จแล้ว\" — เลือกสำนวนสั้นที่แปลว่าเกือบเสร็จ",
+        exp: "\"Almost there.\" เป็นสำนวนที่ใช้บ่อยในการทำงาน แปลว่า เกือบเสร็จแล้ว/อีกนิดเดียว สอดคล้องกับเหลือตรวจอีกเพียง 2 หน้า"
+      },
+      {
+        id: 32, part: "C", skill: "คุยเรื่องงาน & การเรียน",
+        q: "Colleague: Could you give me a hand with these presentation slides?\nLek: _____ What section needs work?",
+        choices: [
+          "I'm sorry, I lost my gloves.",
+          "Of course! I'd be happy to help.",
+          "The projector was turned off an hour ago.",
+          "No, I haven't met the new intern."
+        ],
+        ans: 1,
+        tag: "ขอความช่วยเหลือเรื่องงาน",
+        cues: ["give me a hand", "What section needs work?"],
+        hint: "\"give me a hand\" แปลว่า ช่วยหน่อย (ไม่ใช่เรื่องมือ/ถุงมือ!) และประโยคหลังถามว่าต้องแก้ส่วนไหน แสดงว่ายินดีช่วย",
+        exp: "\"Give someone a hand\" เป็นสำนวนแปลว่า ช่วยเหลือ คำตอบ \"Of course! I'd be happy to help.\" รับกับคำถามต่อมาว่าต้องการให้ช่วยส่วนไหน"
+      },
+      {
+        id: 33, part: "C", skill: "คุยเรื่องงาน & การเรียน",
+        q: "Student A: I'm struggling with the data analysis section of our group project.\nStudent B: _____ We can go through the charts together after class.",
+        choices: [
+          "Don't mention it.",
+          "How about we ask the teaching assistant for tips?",
+          "You shouldn't have bought me a gift.",
+          "That restaurant is closed on Mondays."
+        ],
+        ans: 1,
+        tag: "เสนอทางออกเรื่องเรียน",
+        cues: ["struggling with the data analysis", "go through the charts together"],
+        hint: "เพื่อนกำลังติดปัญหาเรื่องวิเคราะห์ข้อมูล — เลือกประโยคที่เสนอแนวทางช่วยแก้ปัญหาร่วมกัน",
+        exp: "\"How about we + V.inf...?\" ใช้เสนอไอเดียอย่างเป็นกันเอง สอดคล้องกับการชวนช่วยกันดูกราฟหลังเลิกเรียน"
+      },
+      {
+        id: 34, part: "C", skill: "คุยเรื่องงาน & การเรียน",
+        q: "Team Lead: Should we send the client proposal today or wait until Monday?\nMember: _____ That way they'll have time to review it before our Tuesday call.",
+        choices: [
+          "Let's send it today.",
+          "Monday is a public holiday.",
+          "I haven't received your phone number.",
+          "We should cancel the Tuesday call."
+        ],
+        ans: 0,
+        tag: "ตัดสินใจเรื่องงาน",
+        cues: ["today or wait until Monday", "have time to review it before our Tuesday call"],
+        hint: "สังเกตเหตุผล \"That way they'll have time to review it before Tuesday\" — ถ้าส่งวันนี้ลูกค้าจะมีเวลาอ่านก่อนวันอังคาร",
+        exp: "ประโยคเหตุผลชี้ชัดว่าควรส่งก่อนเพื่อให้ลูกค้ามีเวลาตรวจทานก่อนประชุมวันอังคาร คำตอบที่ตรงที่สุดคือ \"Let's send it today.\""
+      },
+      {
+        id: 35, part: "C", skill: "คุยเรื่องงาน & การเรียน",
+        q: "Interviewer: Why are you interested in interning at our research center?\nApplicant: _____",
+        choices: [
+          "Because your lab leads innovative work in renewable energy.",
+          "I usually wake up at six-thirty every morning.",
+          "No, I don't have any questions about the salary.",
+          "The building is very close to a shopping mall."
+        ],
+        ans: 0,
+        tag: "สัมภาษณ์งาน/ฝึกงาน",
+        cues: ["Why are you interested", "research center"],
+        hint: "เป็นการสัมภาษณ์ฝึกงานที่ศูนย์วิจัย — เลือกคำตอบที่เป็นมืออาชีพและให้เหตุผลสอดคล้องกับงานวิจัย",
+        exp: "ในการสัมภาษณ์งาน การตอบคำถาม \"Why are you interested...?\" ควรแสดงความรู้จักองค์กรและความสนใจในสายงานนั้นอย่างเป็นมืออาชีพ"
+      },
+      {
+        id: 36, part: "C", skill: "สำนวนตอบรับ & มารยาท",
+        q: "Stranger: Would you mind if I opened the window? It's a bit stuffy in here.\nPassenger: _____ Go right ahead.",
+        choices: [
+          "Yes, please open it now.",
+          "Not at all.",
+          "I'm sure I will.",
+          "You're very welcome."
+        ],
+        ans: 1,
+        tag: "สำนวนตอบรับออกบ่อย!",
+        cues: ["Would you mind", "Go right ahead"],
+        hint: "ระวังกับดัก \"Would you mind...?\" (คุณจะรังเกียจไหม) — ถ้าอนุญาต (Go right ahead) ต้องตอบว่า \"ไม่รังเกียจ\" (เชิงปฏิเสธ) ไม่ใช่ Yes!",
+        exp: "ข้อสอบ KEPT ออกบ่อยมาก! \"Would you mind...?\" ถ้าอนุญาตต้องตอบ \"Not at all.\" / \"No, not at all.\" (ไม่รังเกียจเลย เชิญเลย) หากตอบ Yes จะแปลว่ารังเกียจ"
+      },
+      {
+        id: 37, part: "C", skill: "สำนวนตอบรับ & มารยาท",
+        q: "Host: Would you like another cup of green tea?\nGuest: _____ I'm quite full already.",
+        choices: [
+          "No, thank you.",
+          "Yes, I'd love two more.",
+          "Here you are.",
+          "Please help yourself."
+        ],
+        ans: 0,
+        tag: "ปฏิเสธอย่างสุภาพ",
+        cues: ["Would you like", "quite full already"],
+        hint: "ผู้พูดบอกว่าอิ่มแล้ว (quite full already) — ต้องปฏิเสธข้อเสนออย่างสุภาพ",
+        exp: "\"No, thank you.\" เป็นสำนวนมาตรฐานในการปฏิเสธข้อเสนอเครื่องดื่ม/อาหารอย่างสุภาพ สอดคล้องกับประโยคที่ว่าอิ่มแล้ว"
+      },
+      {
+        id: 38, part: "C", skill: "สำนวนตอบรับ & มารยาท",
+        q: "Friend: Thank you so much for driving me to the airport this morning!\nDriver: _____ Have a safe flight!",
+        choices: [
+          "My pleasure.",
+          "Excuse me.",
+          "I'm afraid not.",
+          "That's too bad."
+        ],
+        ans: 0,
+        tag: "ตอบรับคำขอบคุณ",
+        cues: ["Thank you so much"],
+        hint: "อีกฝ่ายขอบคุณที่ไปส่งสนามบิน — เลือกสำนวนตอบรับคำขอบคุณที่สุภาพและเป็นธรรมชาติ",
+        exp: "\"My pleasure.\" (ด้วยความยินดี) ใช้ตอบรับคำขอบคุณ เช่นเดียวกับ \"You're welcome.\" หรือ \"Don't mention it.\""
+      },
+      {
+        id: 39, part: "C", skill: "สำนวนตอบรับ & มารยาท",
+        q: "Clerk: How would you like to pay for these books?\nCustomer: _____",
+        choices: [
+          "They are very interesting novels.",
+          "By QR code, if that's okay.",
+          "At three o'clock this afternoon.",
+          "Yes, I bought three books yesterday."
+        ],
+        ans: 1,
+        tag: "บริบทชีวิตประจำวัน",
+        cues: ["How would you like to pay"],
+        hint: "คำถามขึ้นต้นด้วย \"How ... pay\" ถาม \"วิธีการชำระเงิน\" — เลือกตัวเลือกที่บอกช่องทางจ่ายเงิน",
+        exp: "\"How would you like to pay?\" ถามวิธีชำระเงิน คำตอบ \"By QR code, if that's okay.\" ตรงคำถามและสุภาพ"
+      },
+      {
+        id: 40, part: "C", skill: "สำนวนตอบรับ & มารยาท",
+        q: "Anna: I'm thinking of taking a photography course this summer. What do you think?\nBen: _____ You already have a great eye for composition.",
+        choices: [
+          "I wouldn't bother if I were you.",
+          "You should definitely go for it!",
+          "I forgot to charge my camera battery.",
+          "It's none of your business."
+        ],
+        ans: 1,
+        tag: "ให้กำลังใจ/แสดงความเห็น",
+        cues: ["What do you think?", "great eye for composition"],
+        hint: "ประโยคท้ายชมว่าเพื่อนมีสายตาที่ดีด้านการจัดองค์ประกอบภาพ — แปลว่าสนับสนุนเต็มที่! หาสำนวนเชียร์",
+        exp: "\"Go for it!\" เป็นสำนวนเชียร์แปลว่า \"ลุยเลย / ทำเลย!\" สอดคล้องกับคำชมด้านหลังว่ามีแววเรื่องการจัดองค์ประกอบภาพอยู่แล้ว"
+      },
+
+      // ==================== PART 3: STRUCTURE / GRAMMAR (Q41–Q60) ====================
+      {
+        id: 41, part: "S", skill: "6 หัวใจ Tense",
+        q: "The Central Library usually _____ at 8:30 a.m. during the regular semester.",
+        choices: ["open", "opens", "opening", "was opened"],
+        ans: 1,
+        tag: "6 หัวใจ Tense: Present",
+        cues: ["The Central Library", "usually"],
+        hint: "มองหน้าช่องว่าง: ประธานเอกพจน์ (The Central Library) + คำบอกความถี่ \"usually\" → ใช้หัวใจ Present (V.1 เติม s/es)",
+        exp: "คำว่า \"usually\" บอกกิจวัตร/ตารางเวลาประจำ จึงใช้ Present Simple (V.1) และประธาน \"The Central Library\" เป็นเอกพจน์ กริยาจึงต้องเติม s → \"opens\""
+      },
+      {
+        id: 42, part: "S", skill: "6 หัวใจ Tense",
+        q: "Two years ago, the faculty _____ a new language lab for undergraduate students.",
+        choices: ["builds", "has built", "built", "will build"],
+        ans: 2,
+        tag: "6 หัวใจ Tense: Past",
+        cues: ["Two years ago"],
+        hint: "เจอคีย์เวิร์ดบอกเวลาอดีตที่จบไปแล้ว (\"Two years ago\") → ใช้หัวใจ Past (V.2) เท่านั้น ตัด Present Perfect (has built) ออกได้เลย",
+        exp: "\"Two years ago\" ระบุเวลาในอดีตชัดเจน ต้องใช้ Past Simple (V.2) คือ \"built\" (ห้ามใช้ has built เมื่อมีคำระบุเวลาอดีตชัดเจน)"
+      },
+      {
+        id: 43, part: "S", skill: "6 หัวใจ Tense",
+        q: "Dr. Somchai _____ at Khon Kaen University since 2018.",
+        choices: ["teaches", "taught", "has taught", "is teaching"],
+        ans: 2,
+        tag: "6 หัวใจ Tense: Perfect",
+        cues: ["since 2018"],
+        hint: "โฟกัสหลังช่องว่างเจอ \"since 2018\" (ตั้งแต่อดีตต่อเนื่องถึงปัจจุบัน) → สูตรหัวใจ Perfect (have/has + V.3)",
+        exp: "เมื่อมี \"since + จุดเวลาในอดีต\" แสดงเหตุการณ์ที่เริ่มในอดีตและยังทำอยู่ถึงปัจจุบัน ต้องใช้ Present Perfect (has + V.3) → \"has taught\""
+      },
+      {
+        id: 44, part: "S", skill: "6 หัวใจ Tense",
+        q: "While the students _____ the experiment, the power suddenly went out.",
+        choices: ["conduct", "were conducting", "have conducted", "will conduct"],
+        ans: 1,
+        tag: "6 หัวใจ Tense: Continuous",
+        cues: ["While", "suddenly went out"],
+        hint: "สังเกต \"While\" + เหตุการณ์แทรกในอดีต (went out = V.2) → เหตุการณ์ที่กำลังดำเนินอยู่ใช้หัวใจ Past + Cont (was/were + V.ing)",
+        exp: "เหตุการณ์หนึ่งกำลังดำเนินอยู่ในอดีต (Past Continuous: were conducting) แล้วอีกเหตุการณ์เกิดแทรกขึ้นมา (Past Simple: went out)"
+      },
+      {
+        id: 45, part: "S", skill: "6 หัวใจ Tense",
+        q: "All scholarship applications must _____ before 5:00 p.m. this Friday.",
+        choices: ["submit", "submitting", "be submitted", "have submitted"],
+        ans: 2,
+        tag: "6 หัวใจ Tense: Passive",
+        cues: ["All scholarship applications", "must"],
+        hint: "มองหน้าช่องว่าง: ประธานคือ \"ใบสมัครทุน\" (ทำเองไม่ได้ ต้องถูกส่ง!) + กริยาช่วย \"must\" → ใช้หัวใจ Passive (be + V.3)",
+        exp: "ประธาน \"applications\" เป็นสิ่งของจึงเป็นผู้ถูกกระทำ (Passive Voice: be + V.3) และตามหลัง modal verb \"must\" จึงเป็น \"be submitted\""
+      },
+      {
+        id: 46, part: "S", skill: "6 หัวใจ Tense",
+        q: "Next semester, the university _____ an online portal for exam registration.",
+        choices: ["launched", "will launch", "has launched", "was launching"],
+        ans: 1,
+        tag: "6 หัวใจ Tense: Future",
+        cues: ["Next semester"],
+        hint: "เจอคำบอกอนาคต \"Next semester\" → ใช้หัวใจ Future (will + V.inf)",
+        exp: "\"Next semester\" บ่งบอกเหตุการณ์ในอนาคต จึงใช้ Future Simple (will + V.inf) คือ \"will launch\""
+      },
+      {
+        id: 47, part: "S", skill: "6 หัวใจ Tense",
+        q: "By the time the guest speaker arrived, the auditorium _____ completely filled.",
+        choices: ["is", "has been", "had been", "will be"],
+        ans: 2,
+        tag: "6 หัวใจ Tense: Perfect + Passive",
+        cues: ["By the time", "arrived", "filled"],
+        hint: "มี 2 เหตุการณ์ในอดีต: หอประชุมเต็ม \"ก่อน\" วิทยากรมาถึง (arrived = V.2) → เหตุการณ์ที่เกิดก่อนในอดีตใช้ Past Perfect (had + V.3) + Passive",
+        exp: "\"By the time + V.2\" คู่กับ Past Perfect (had + V.3) และหอประชุมถูกเติมจนเต็ม (Passive) จึงเป็น \"had been\" (had been filled)"
+      },
+      {
+        id: 48, part: "S", skill: "6 หัวใจ Tense",
+        q: "Right now, the IT team _____ the campus Wi-Fi network in Building 3.",
+        choices: ["upgrades", "upgraded", "is upgrading", "was upgraded"],
+        ans: 2,
+        tag: "6 หัวใจ Tense: Continuous",
+        cues: ["Right now", "the IT team"],
+        hint: "เจอ \"Right now\" (กำลังเกิดขึ้นตอนนี้) → หัวใจ Continuous (is/am/are + V.ing) และทีม IT เป็นผู้กระทำเอง (Active)",
+        exp: "\"Right now\" ใช้กับ Present Continuous (be + V.ing) ประธาน \"the IT team\" ถือเป็นเอกพจน์และเป็นผู้กระทำ จึงตอบ \"is upgrading\""
+      },
+      {
+        id: 49, part: "S", skill: "Preposition & Articles",
+        q: "Thank you for _____ us update the student handbook this week.",
+        choices: ["help", "helped", "helping", "to help"],
+        ans: 2,
+        tag: "กฎเหล็ก: หลัง Prep + V.ing",
+        cues: ["for"],
+        hint: "มองหน้าช่องว่างเจอ Preposition \"for\" → กฎเหล็กในคู่มือ: หลัง Preposition ต้องตามด้วย V.ing หรือ Noun ทันที!",
+        exp: "กฎเหล็ก Preposition: หลังคำบุพบท (for, of, in, on, by, without ฯลฯ) หากตามด้วยกริยาต้องเปลี่ยนเป็น Gerund (V.ing) → \"helping\""
+      },
+      {
+        id: 50, part: "S", skill: "Preposition & Articles",
+        q: "The annual orientation ceremony will take place _____ August.",
+        choices: ["in", "on", "at", "by"],
+        ans: 0,
+        tag: "กฎเหล็ก: อินเดือน ออนวัน แอดเวลา",
+        cues: ["August"],
+        hint: "มองหลังช่องว่างเจอชื่อเดือน \"August\" → ท่องสูตรในคู่มือ: \"อินหน้าเดือน ออนหน้าวัน แอดหน้าเวลา\"",
+        exp: "ตามกฎเหล็ก \"อินหน้าเดือน ออนหน้าวัน แอดหน้าเวลา\" เดือน August ใช้ Preposition \"in\" (in August)"
+      },
+      {
+        id: 51, part: "S", skill: "Preposition & Articles",
+        q: "Please arrive at the examination hall _____ 8:30 a.m. sharp.",
+        choices: ["in", "on", "at", "during"],
+        ans: 2,
+        tag: "กฎเหล็ก: อินเดือน ออนวัน แอดเวลา",
+        cues: ["8:30 a.m."],
+        hint: "หลังช่องว่างเป็นเวลาเฉพาะเจาะจง \"8:30 a.m.\" → ใช้สูตร \"อินหน้าเดือน ออนหน้าวัน แอดหน้าเวลา\"",
+        exp: "เวลาตามนาฬิกา (8:30 a.m.) ใช้ Preposition \"at\" ตามกฎ \"แอดหน้าเวลา\""
+      },
+      {
+        id: 52, part: "S", skill: "Preposition & Articles",
+        q: "The workshop on academic writing is scheduled _____ Wednesday, 14 October.",
+        choices: ["in", "on", "at", "for"],
+        ans: 1,
+        tag: "กฎเหล็ก: อินเดือน ออนวัน แอดเวลา",
+        cues: ["Wednesday, 14 October"],
+        hint: "หลังช่องว่างเป็นชื่อวันและวันที่ (\"Wednesday, 14 October\") → สูตร \"อินหน้าเดือน ออนหน้าวัน แอดหน้าเวลา\"",
+        exp: "วันในสัปดาห์และวันที่ระบุชัดเจนใช้ Preposition \"on\" ตามกฎ \"ออนหน้าวัน\""
+      },
+      {
+        id: 53, part: "S", skill: "Preposition & Articles",
+        q: "Many students are interested in _____ abroad after graduation.",
+        choices: ["study", "studied", "studying", "to studying"],
+        ans: 2,
+        tag: "กฎเหล็ก: หลัง Prep + V.ing",
+        cues: ["interested in"],
+        hint: "มองหน้าช่องว่างเจอ Preposition \"in\" → หลัง Preposition ต้องตามด้วย V.ing หรือ Noun เท่านั้น",
+        exp: "\"interested in\" ลงท้ายด้วย Preposition \"in\" จึงต้องตามด้วย V.ing (Gerund) คือ \"studying\""
+      },
+      {
+        id: 54, part: "S", skill: "Preposition & Articles",
+        q: "She is _____ honest leader whom everyone in the department respects.",
+        choices: ["a", "an", "the", "— (no article)"],
+        ans: 1,
+        tag: "กฎเหล็ก Articles",
+        cues: ["honest leader"],
+        hint: "โฟกัสคำหลังช่องว่าง \"honest\" — ตัว h ไม่ออกเสียง (อ่านว่า ออ-เนิสต์ ขึ้นต้นเสียงสระ) + คำนามเอกพจน์ไม่ชี้เฉพาะ",
+        exp: "การใช้ a/an ดูที่ \"เสียง\" ไม่ใช่ตัวอักษร \"honest\" ออกเสียงขึ้นต้นด้วยสระ /ɒ/ จึงต้องใช้ \"an\" (an honest leader)"
+      },
+      {
+        id: 55, part: "S", skill: "มองหน้า-หลังช่องว่าง",
+        q: "The research team presented a very _____ solution to the water shortage problem.",
+        choices: ["create", "creation", "creative", "creatively"],
+        ans: 2,
+        tag: "มองหน้า-หลังช่องว่าง: Word Form",
+        cues: ["a very", "solution"],
+        hint: "โฟกัสคำหน้า-หลังช่องว่าง: หน้ามี \"a very\" (Adv.) และหลังมีคำนาม \"solution\" → ตำแหน่งหน้าคำนามต้องเป็น Adjective!",
+        exp: "โครงสร้าง a + Adv (very) + Adj + Noun (solution) คำที่เป็น Adjective คือ \"creative\" (ส่วน create=V, creation=N, creatively=Adv)"
+      },
+      {
+        id: 56, part: "S", skill: "มองหน้า-หลังช่องว่าง",
+        q: "Neither the lab coordinator nor the teaching assistants _____ available this afternoon.",
+        choices: ["is", "are", "was", "has been"],
+        ans: 1,
+        tag: "มองหน้า-หลังช่องว่าง: S-V Agreement",
+        cues: ["Neither", "nor the teaching assistants", "this afternoon"],
+        hint: "กฎ Neither A nor B: กริยาผันตามประธานตัวที่ใกล้ช่องว่างที่สุด! มองหน้าช่องว่างเจอ \"assistants\" (พหูพจน์) + \"this afternoon\"",
+        exp: "โครงสร้าง \"Neither A nor B\" ให้ผันกริยาตาม B ซึ่งคือ \"the teaching assistants\" (พหูพจน์) และบริบทเป็นปัจจุบัน (this afternoon) จึงใช้ \"are\""
+      },
+      {
+        id: 57, part: "S", skill: "มองหน้า-หลังช่องว่าง",
+        q: "_____ the heavy rain, all participants arrived on time for the morning seminar.",
+        choices: ["Although", "Despite", "Because", "Even though"],
+        ans: 1,
+        tag: "มองหน้า-หลังช่องว่าง: Connector",
+        cues: ["the heavy rain", "arrived on time"],
+        hint: "เช็กหลังช่องว่างทันที: \"the heavy rain\" เป็นแค่วลีนาม (Noun Phrase) ไม่มีกริยา! ตัดคำเชื่อมที่ต้องตามด้วยประโยค (S+V) ทิ้งได้เลย",
+        exp: "ความหมายขัดแย้ง (ฝนตกหนักแต่ทุกคนมาตรงเวลา) และหลังช่องว่างเป็น Noun Phrase (the heavy rain) จึงต้องใช้ \"Despite\" (Although/Even though ต้องตามด้วย S+V)"
+      },
+      {
+        id: 58, part: "S", skill: "มองหน้า-หลังช่องว่าง",
+        q: "The professor _____ designed this course will give a lecture on Friday.",
+        choices: ["who", "which", "whose", "whom"],
+        ans: 0,
+        tag: "มองหน้า-หลังช่องว่าง: Relative Clause",
+        cues: ["The professor", "designed"],
+        hint: "หน้าช่องว่างเป็น \"คน\" (The professor) และหลังช่องว่างเป็น \"กริยา\" (designed) → ต้องใช้ Relative Pronoun แทนคนในตำแหน่งประธาน",
+        exp: "หน้าช่องว่างเป็นบุคคล (The professor) และหลังช่องว่างเป็นกริยา (designed) แสดงว่าขาดประธาน จึงใช้ \"who\" (whom ตามด้วย S+V, whose ตามด้วย N)"
+      },
+      {
+        id: 59, part: "S", skill: "มองหน้า-หลังช่องว่าง",
+        q: "If I _____ more time before the exam, I would review every reading passage twice.",
+        choices: ["have", "had", "will have", "am having"],
+        ans: 1,
+        tag: "มองหน้า-หลังช่องว่าง: If-Clause",
+        cues: ["If I", "would review"],
+        hint: "มองครึ่งหลังประโยคเจอ \"would review\" (would + V.inf) → นี่คือ If-Clause แบบที่ 2 (สมมติในปัจจุบัน) ฝั่ง If ต้องเป็น V.2!",
+        exp: "If-Clause Type 2 (If + S + V.2, S + would + V.inf) ใช้สมมติสิ่งที่ไม่จริงในปัจจุบัน เมื่อฝั่งหลังใช้ \"would review\" ฝั่ง If จึงต้องใช้ \"had\""
+      },
+      {
+        id: 60, part: "S", skill: "มองหน้า-หลังช่องว่าง",
+        q: "The new software is designed to save time, reduce errors, and _____ overall productivity.",
+        choices: ["improve", "improving", "improved", "improvement"],
+        ans: 0,
+        tag: "มองหน้า-หลังช่องว่าง: Parallelism",
+        cues: ["save time, reduce errors, and"],
+        hint: "สังเกตโครงสร้างคู่ขนานหน้า \"and\": \"save ... , reduce ... , and _____\" — กริยา 2 ตัวหน้าเป็น V.inf ล้วน ตัวที่ 3 ต้องรูปเดียวกัน!",
+        exp: "หลัก Parallel Structure (โครงสร้างคู่ขนาน): \"to save..., reduce..., and improve...\" ทั้งสามตัวต้องเป็น V.inf เหมือนกันหมด จึงตอบ \"improve\""
+      },
+
+      // ==================== PART 4: VOCABULARY (Q61–Q75) ====================
+      {
+        id: 61, part: "V", skill: "Phrasal Verbs",
+        q: "I unexpectedly _____ my high school English teacher at the university bookstore yesterday.",
+        choices: ["ran into", "passed away", "broke up", "gave away"],
+        ans: 0,
+        tag: "Phrasal Verb ออกซ้ำ!",
+        cues: ["unexpectedly", "high school English teacher", "bookstore"],
+        hint: "มีคำใบ้ \"unexpectedly\" (โดยไม่คาดคิด/บังเอิญ) — กลุ่ม Phrasal Verbs ในคู่มือคำไหนแปลว่า \"บังเอิญเจอ\"?",
+        exp: "\"run into\" (รูปอดีต ran into) แปลว่า บังเอิญเจอโดยไม่คาดคิด (ส่วน pass away = เสียชีวิต, break up = เลิกกัน, give away = แจกฟรี)"
+      },
+      {
+        id: 62, part: "V", skill: "Phrasal Verbs",
+        q: "Two runners almost _____ because of the extreme midday heat and dehydration.",
+        choices: ["passed away", "passed out", "called off", "turned up"],
+        ans: 1,
+        tag: "Phrasal Verb ออกซ้ำ!",
+        cues: ["almost", "extreme midday heat and dehydration"],
+        hint: "ระวังสับสนคู่แฝด pass away vs pass out! บริบทคือ \"อากาศร้อนจัดและขาดน้ำ\" — เลือกคำที่แปลว่า \"เป็นลม/หมดสติ\"",
+        exp: "\"pass out\" แปลว่า เป็นลม/หมดสติ สอดคล้องกับอาการขาดน้ำและอากาศร้อนจัด (ระวัง: pass away แปลว่า เสียชีวิต)"
+      },
+      {
+        id: 63, part: "V", skill: "Phrasal Verbs",
+        q: "After five years together, the couple decided to _____ amicably because they moved to different countries.",
+        choices: ["break up", "run into", "look up", "carry on"],
+        ans: 0,
+        tag: "Phrasal Verb ออกซ้ำ!",
+        cues: ["the couple", "moved to different countries"],
+        hint: "บริบทพูดถึงคู่รัก (the couple) ที่ย้ายไปอยู่คนละประเทศ — คำไหนในคู่มือแปลว่า \"เลิกกัน\"?",
+        exp: "\"break up\" แปลว่า เลิกกัน/ยุติความสัมพันธ์ (ส่วน look up = ค้นหาข้อมูล, carry on = ทำต่อไป)"
+      },
+      {
+        id: 64, part: "V", skill: "Phrasal Verbs",
+        q: "The community mourned deeply when the beloved retired professor _____ peacefully at age 88.",
+        choices: ["passed out", "passed away", "put off", "broke down"],
+        ans: 1,
+        tag: "Phrasal Verb ออกซ้ำ!",
+        cues: ["mourned deeply", "peacefully at age 88"],
+        hint: "มีคำว่า \"mourned\" (ไว้อาลัย) และ \"peacefully at age 88\" — เลือก Phrasal Verb สุภาพที่แปลว่า \"เสียชีวิต\"",
+        exp: "\"pass away\" เป็นคำสุภาพแปลว่า เสียชีวิต/จากไปอย่างสงบ ตรงกับบริบทไว้อาลัยในวัย 88 ปี"
+      },
+      {
+        id: 65, part: "V", skill: "Phrasal Verbs",
+        q: "Because of the severe thunderstorm, the organizers had to _____ the outdoor concert until next Saturday.",
+        choices: ["put off", "call off", "give in", "take over"],
+        ans: 0,
+        tag: "Phrasal Verb คู่สับสน",
+        cues: ["until next Saturday"],
+        hint: "โฟกัสหลังช่องว่างเจอ \"until next Saturday\" — ไม่ใช่ยกเลิกถาวร แต่เป็นการ \"เลื่อนออกไป\"! แยกให้ออกระหว่าง put off กับ call off",
+        exp: "\"put off\" = เลื่อนออกไป (postpone) ใช้คู่กับ \"until next Saturday\" ได้พอดี ส่วน \"call off\" = ยกเลิกถาวร (cancel)"
+      },
+      {
+        id: 66, part: "V", skill: "Phrasal Verbs",
+        q: "We need to buy more printer paper soon because the office has almost _____ it.",
+        choices: ["run out of", "looked up to", "come across", "put up with"],
+        ans: 0,
+        tag: "Phrasal Verb ชีวิตประจำวัน",
+        cues: ["need to buy more", "almost"],
+        hint: "ต้องซื้อกระดาษเพิ่มเร็วๆ นี้ แปลว่ากระดาษที่ออฟฟิศใกล้จะ \"หมด\" แล้ว — เลือก Phrasal Verb ที่แปลว่า หมด/ไม่เหลือ",
+        exp: "\"run out of\" แปลว่า หมด/ใช้จนไม่เหลือ (ส่วน look up to = นับถือ, come across = บังเอิญพบ, put up with = อดทนต่อ)"
+      },
+      {
+        id: 67, part: "V", skill: "Phrasal Verbs",
+        q: "Although the salary was attractive, Napat decided to _____ the job offer to pursue his master's degree.",
+        choices: ["turn down", "turn on", "look after", "set up"],
+        ans: 0,
+        tag: "Phrasal Verb เรื่องงาน",
+        cues: ["Although the salary was attractive", "job offer"],
+        hint: "\"Although\" บอกความขัดแย้ง: แม้เงินเดือนดี แต่ตัดสินใจ \"ปฏิเสธ\" ข้อเสนองานเพื่อไปเรียนต่อ ป.โท",
+        exp: "\"turn down\" แปลว่า ปฏิเสธ (ข้อเสนอ/คำเชิญ) หรือลดเสียง (ส่วน look after = ดูแล, set up = จัดตั้ง)"
+      },
+      {
+        id: 68, part: "V", skill: "Phrasal Verbs",
+        q: "The design team spent three hours brainstorming to _____ a practical eco-friendly package.",
+        choices: ["come up with", "get rid of", "drop out of", "fall behind"],
+        ans: 0,
+        tag: "Phrasal Verb เรื่องงาน",
+        cues: ["brainstorming", "practical eco-friendly package"],
+        hint: "ทีมระดมสมอง (brainstorming) 3 ชั่วโมงเพื่อ \"คิดค้น/เสนอไอเดีย\" บรรจุภัณฑ์รักษ์โลก",
+        exp: "\"come up with\" แปลว่า คิดค้น/เสนอไอเดียหรือทางออกได้ (ส่วน get rid of = กำจัด, drop out of = ลาออกกลางคัน, fall behind = ล้าหลัง)"
+      },
+      {
+        id: 69, part: "V", skill: "Academic & Context Vocab",
+        q: "Wearing a student ID card inside the examination building is _____ for all test takers.",
+        choices: ["optional", "mandatory", "temporary", "fragile"],
+        ans: 1,
+        tag: "ศัพท์ออกสอบบ่อย",
+        cues: ["student ID card", "examination building"],
+        hint: "บริบทห้องสอบ: การพกบัตรนักศึกษาเป็นสิ่งที่ \"บังคับ/จำเป็นต้องทำ\" ทุกคน — หาคำที่แปลว่า บังคับ/จำเป็น",
+        exp: "\"mandatory\" แปลว่า บังคับ/จำเป็นต้องปฏิบัติตาม (ตรงข้ามกับ optional = เลือกได้ไม่บังคับ, temporary = ชั่วคราว, fragile = เปราะบาง)"
+      },
+      {
+        id: 70, part: "V", skill: "Academic & Context Vocab",
+        q: "The committee noticed a _____ improvement in test scores after the new tutoring program began.",
+        choices: ["substantial", "reluctant", "ambiguous", "harsh"],
+        ans: 0,
+        tag: "ศัพท์ออกสอบบ่อย",
+        cues: ["improvement in test scores", "new tutoring program"],
+        hint: "มองคำนามหลังช่องว่าง \"improvement\" (การพัฒนาขึ้น) — ต้องการคำคุณศัพท์เชิงบวกที่แปลว่า \"อย่างมาก/มีนัยสำคัญ\"",
+        exp: "\"substantial\" แปลว่า มาก/สำคัญ/เป็นกอบเป็นกำ ใช้ขยาย improvement ได้อย่างเป็นธรรมชาติ (reluctant = ลังเล/ไม่เต็มใจ, ambiguous = คลุมเครือ, harsh = รุนแรง)"
+      },
+      {
+        id: 71, part: "V", skill: "Academic & Context Vocab",
+        q: "At first, several residents were _____ to support the new recycling rule, but they agreed once they saw its benefits.",
+        choices: ["eager", "reluctant", "generous", "efficient"],
+        ans: 1,
+        tag: "บริบทขัดแย้ง (but)",
+        cues: ["At first", "but they agreed once they saw its benefits"],
+        hint: "สังเกต \"At first ... but they agreed\" — ตอนหลังถึงจะยอมตกลง แสดงว่าตอนแรก \"ลังเล/ไม่เต็มใจ\"",
+        exp: "\"reluctant\" แปลว่า ไม่เต็มใจ/ลังเล สอดคล้องกับความขัดแย้งที่เชื่อมด้วย \"but\" (eager = กระตือรือร้น, generous = ใจกว้าง, efficient = มีประสิทธิภาพ)"
+      },
+      {
+        id: 72, part: "V", skill: "Academic & Context Vocab",
+        q: "Switching to solar-powered streetlights is a cost-_____ way for the campus to lower monthly bills.",
+        choices: ["effective", "crowded", "nervous", "remote"],
+        ans: 0,
+        tag: "Collocation ศัพท์คู่",
+        cues: ["cost-", "lower monthly bills"],
+        hint: "มองหน้าช่องว่างเจอ \"cost-\" — คำประสมที่ออกบ่อยมากในบทความธุรกิจ/พลังงาน แปลว่า \"คุ้มค่าต้นทุน\"",
+        exp: "\"cost-effective\" เป็นคำประสม (Collocation) ที่พบบ่อย แปลว่า คุ้มค่า/ประหยัดต้นทุนเมื่อเทียบกับผลลัพธ์"
+      },
+      {
+        id: 73, part: "V", skill: "Academic & Context Vocab",
+        q: "Coastal towns are particularly _____ to flooding when sea levels rise during the monsoon season.",
+        choices: ["vulnerable", "confident", "eligible", "grateful"],
+        ans: 0,
+        tag: "ศัพท์สิ่งแวดล้อม & Prep",
+        cues: ["to flooding", "sea levels rise"],
+        hint: "สังเกต \"to flooding\" หลังช่องว่าง — เมืองชายฝั่ง \"เปราะบาง/เสี่ยงต่อ\" น้ำท่วม คำไหนใช้คู่กับ to และแปลว่าเปราะบาง?",
+        exp: "\"vulnerable to\" แปลว่า เปราะบาง/เสี่ยงต่ออันตราย (eligible = มีสิทธิ์, confident = มั่นใจ, grateful = ซาบซึ้งขอบคุณ)"
+      },
+      {
+        id: 74, part: "V", skill: "Academic & Context Vocab",
+        q: "The university plans to _____ a paperless registration system across all faculties next year.",
+        choices: ["implement", "hesitate", "complain", "vanish"],
+        ans: 0,
+        tag: "ศัพท์วิชาการ/องค์กร",
+        cues: ["plans to", "paperless registration system"],
+        hint: "หลังช่องว่างเป็นกรรม \"a paperless registration system\" — ต้องการกริยาที่แปลว่า \"นำมาใช้/ดำเนินการจริง\"",
+        exp: "\"implement\" แปลว่า นำไปปฏิบัติ/นำระบบหรือนโยบายมาใช้จริง (hesitate = ลังเล, complain = บ่น, vanish = หายไป)"
+      },
+      {
+        id: 75, part: "V", skill: "Academic & Context Vocab",
+        q: "To avoid misunderstanding, please state the deadline clearly rather than giving a _____ answer.",
+        choices: ["vague", "accurate", "punctual", "vibrant"],
+        ans: 0,
+        tag: "บริบทตรงข้าม (rather than)",
+        cues: ["clearly rather than", "answer"],
+        hint: "สังเกต \"clearly rather than\" (อย่างชัดเจน แทนที่จะ...) — ต้องเลือกคำที่ความหมายตรงข้ามกับ clearly!",
+        exp: "\"vague\" แปลว่า คลุมเครือ/ไม่ชัดเจน ตรงข้ามกับ \"clearly\" (accurate = แม่นยำ, punctual = ตรงต่อเวลา, vibrant = มีชีวิตชีวา)"
+      },
+
+      // ==================== PART 5: READING COMPREHENSION (Q76–Q100) ====================
+      {
+        id: 76, part: "R", pid: "p1", skill: "Reading: Main Idea / Purpose",
+        q: "What is the main purpose of this notice?",
+        choices: [
+          "To announce a fare increase for campus shuttles",
+          "To inform students and staff about updated Green Line bus times and a stop closure",
+          "To recruit new drivers for the KKU Transit app",
+          "To permanently close the bus stop beside the Campus Bookstore"
+        ],
+        ans: 1,
+        tag: "Reading: Main Idea",
+        cues: ["extended schedule", "Stop 4 (behind the Student Union) will be closed temporarily"],
+        hint: "อ่านย่อหน้าแรกและย่อหน้าสุดท้ายแบบเร็วๆ — ประกาศนี้แจ้ง 2 เรื่องหลักคือ ตารางเวลาใหม่ของสายสีเขียว และป้ายที่ปิดชั่วคราว",
+        exp: "ประกาศนี้แจ้งการขยายตารางเวลาเดินรถสาย Green Line พร้อมแจ้งปิดป้าย Stop 4 ชั่วคราว (ไม่เสียค่าใช้จ่ายและไม่ได้ปิดป้าย Stop 5)"
+      },
+      {
+        id: 77, part: "R", pid: "p1", skill: "Reading: Scanning Details",
+        q: "How often does the Green Line shuttle run on weekdays at 8:00 a.m.?",
+        choices: ["Every 10 minutes", "Every 15 minutes", "Every 25 minutes", "Every 30 minutes"],
+        ans: 0,
+        tag: "Reading: Scan ตัวเลขเวลา",
+        cues: ["every 10 minutes between 7:00 a.m. and 9:00 a.m."],
+        hint: "สแกนหาคำว่า \"weekdays\" และช่วงเวลาที่ครอบคลุม \"8:00 a.m.\" ในย่อหน้าที่ 2",
+        exp: "ย่อหน้าที่ 2 ระบุชัดเจนว่าวันธรรมดา (weekdays) ระหว่าง 7:00–9:00 น. รถออกทุกๆ 10 นาที (every 10 minutes)"
+      },
+      {
+        id: 78, part: "R", pid: "p1", skill: "Reading: Scanning Details",
+        q: "Why will Stop 4 be closed until 30 June?",
+        choices: [
+          "Because the Student Union is hosting an exhibition",
+          "Because of pavement repair work",
+          "Because the Campus Bookstore is relocating",
+          "Because night-loop buses cannot turn there"
+        ],
+        ans: 1,
+        tag: "Reading: Scan เหตุผล",
+        cues: ["closed temporarily until 30 June for pavement repair"],
+        hint: "สแกนหาคำว่า \"Stop 4\" ในย่อหน้าที่ 3 แล้วดูคำหลัง \"for\"",
+        exp: "ย่อหน้าที่ 3 ระบุว่า Stop 4 ปิดชั่วคราวจนถึง 30 มิถุนายน \"for pavement repair\" (เพื่อซ่อมแซมทางเท้า/พื้นถนน)"
+      },
+      {
+        id: 79, part: "R", pid: "p1", skill: "Reading: Scanning Details",
+        q: "Where should passengers go if they normally board at Stop 4?",
+        choices: [
+          "To the Science Complex entrance",
+          "To the Central Library parking lot",
+          "To Stop 5 beside the Campus Bookstore",
+          "To the main university gate"
+        ],
+        ans: 2,
+        tag: "Reading: Scan สถานที่",
+        cues: ["walk 120 meters east to Stop 5 beside the Campus Bookstore"],
+        hint: "ดูประโยคถัดจากข่าวปิด Stop 4 ในย่อหน้าที่ 3 ว่าแนะนำให้เดินไปขึ้นที่ไหน",
+        exp: "ประกาศระบุให้ผู้โดยสารที่ปกติขึ้นที่ Stop 4 เดินไปทางตะวันออก 120 เมตรไปยัง \"Stop 5 beside the Campus Bookstore\""
+      },
+      {
+        id: 80, part: "R", pid: "p1", skill: "Reading: NOT True / Detail",
+        q: "According to the notice, which statement is TRUE?",
+        choices: [
+          "Weekend buses now run every 15 minutes.",
+          "The night loop stops operating at 6:30 p.m.",
+          "Passengers must pay a small fee to use the KKU Transit app.",
+          "The new schedule begins on Monday, 15 June."
+        ],
+        ans: 3,
+        tag: "Reading: เช็กข้อเท็จจริง",
+        cues: ["Starting on Monday, 15 June", "free of charge"],
+        hint: "เช็กตัวเลขและคำว่า \"free of charge\" / \"remains unchanged\" เพื่อตัดข้อผิดทีละข้อ",
+        exp: "ข้อ D ถูกเพราะย่อหน้าแรกบอก \"Starting on Monday, 15 June\" ส่วน A ผิด (วันหยุดทุก 30 นาที), B ผิด (วิ่งถึง 21:00 น.), C ผิด (แอปฟรี: free of charge)"
+      },
+      {
+        id: 81, part: "R", pid: "p2", skill: "Reading: Scanning Details",
+        q: "On which days may eligible employees work remotely under the permanent policy?",
+        choices: [
+          "Mondays and Fridays",
+          "Tuesdays and Thursdays",
+          "Wednesdays and Thursdays",
+          "Any two days they choose"
+        ],
+        ans: 1,
+        tag: "Reading: Scan วันทำงาน",
+        cues: ["work remotely on Tuesdays and Thursdays"],
+        hint: "สแกนหาคำว่า \"work remotely\" ในย่อหน้าแรก",
+        exp: "ย่อหน้าแรกระบุว่าพนักงานประจำในทีมบริหารและออกแบบสามารถทำงานทางไกลได้ในวันอังคารและวันพฤหัสบดี (Tuesdays and Thursdays)"
+      },
+      {
+        id: 82, part: "R", pid: "p2", skill: "Reading: Scanning Details",
+        q: "What happened during the three-month pilot program?",
+        choices: [
+          "Fourth-floor electricity use decreased by 18 percent.",
+          "Office rent costs dropped by half.",
+          "All departments closed on Tuesdays.",
+          "Employees worked longer hours at the office."
+        ],
+        ans: 0,
+        tag: "Reading: Scan ตัวเลขผลลัพธ์",
+        cues: ["electricity consumption on our fourth floor fell by 18 percent"],
+        hint: "มองหาคำว่า \"pilot revealed two clear benefits\" ในย่อหน้าที่ 2",
+        exp: "ผลการทดลอง 3 เดือนพบผลดี 2 ข้อ คือความเครียดจากการเดินทางลดลง และการใช้ไฟฟ้าชั้น 4 ลดลง 18%"
+      },
+      {
+        id: 83, part: "R", pid: "p2", skill: "Reading: Scanning Details",
+        q: "What are in-office staff asked to do before leaving for the day?",
+        choices: [
+          "Submit a daily commuting survey",
+          "Unplug the office air-conditioning units",
+          "Turn off their computer monitors completely",
+          "Lock their laptops in the fourth-floor storage room"
+        ],
+        ans: 2,
+        tag: "Reading: Synonym ในบทความ",
+        cues: ["power down monitors completely before leaving"],
+        hint: "หาประโยค \"we ask staff...\" ในย่อหน้าที่ 2 — คำว่า \"power down\" ตรงกับความหมายข้อใด?",
+        exp: "\"power down monitors completely\" แปลว่า ปิดหน้าจอคอมพิวเตอร์ให้สนิท (turn off completely) แทนที่จะเปิดโหมด sleep ทิ้งไว้"
+      },
+      {
+        id: 84, part: "R", pid: "p2", skill: "Reading: Inference",
+        q: "Why must staff who come in five days a week reserve a desk in advance?",
+        choices: [
+          "Because there are not enough chairs on Wednesdays",
+          "So the facilities team can manage air-conditioning zones efficiently",
+          "To prove that they arrived before 4:00 p.m.",
+          "Because remote work is no longer allowed on Thursdays"
+        ],
+        ans: 1,
+        tag: "Reading: เหตุและผล (so)",
+        cues: ["so the facilities team can adjust air-conditioning zones efficiently"],
+        hint: "ดูคำเชื่อมบอกวัตถุประสงค์ \"so\" ในประโยคสุดท้ายของย่อหน้าที่ 3",
+        exp: "ย่อหน้าสุดท้ายระบุเหตุผลชัดเจนว่าต้องจองโต๊ะล่วงหน้าภายใน 16:00 น. ของวันก่อนหน้า เพื่อให้ฝ่ายอาคารปรับโซนเครื่องปรับอากาศได้อย่างคุ้มค่า"
+      },
+      {
+        id: 85, part: "R", pid: "p2", skill: "Reading: Vocab in Context",
+        q: "In paragraph 1, the word \"permanent\" is closest in meaning to _____.",
+        choices: ["temporary", "lasting", "expensive", "optional"],
+        ans: 1,
+        tag: "Reading: ศัพท์จากบริบท",
+        cues: ["three-month pilot program", "make our hybrid-work arrangement permanent"],
+        hint: "เทียบคำตรงข้ามในประโยคเดียวกัน: จากโครงการทดลอง 3 เดือน (pilot program) เปลี่ยนเป็นนโยบายถาวร → หาคำพ้องความหมายกับถาวร",
+        exp: "\"permanent\" แปลว่า ถาวร/ยั่งยืน ซึ่งใกล้เคียงที่สุดกับ \"lasting\" (ตรงข้ามกับ temporary = ชั่วคราว)"
+      },
+      {
+        id: 86, part: "R", pid: "p3", skill: "Reading: Main Idea / Purpose",
+        q: "What is the main idea of the passage?",
+        choices: [
+          "Four-hour study marathons are the fastest way to pass language exams.",
+          "Short screen-free breaks improve memory retention better than nonstop studying.",
+          "Social media apps help undergraduates stay alert during revision.",
+          "University students should never study for more than 15 minutes a day."
+        ],
+        ans: 1,
+        tag: "Reading: Main Idea",
+        cues: ["five-minute screen-free break every 45 minutes scored 14 percent higher"],
+        hint: "รวมใจความจากหัวเรื่อง + ผลการวิจัยย่อหน้า 2: การพักสั้นๆ แบบไม่เล่นมือถือช่วยให้จำได้ดีกว่าอ่านยาวรวดเดียว",
+        exp: "ใจความสำคัญของบทความคือการพักสั้นๆ 5 นาทีแบบไม่จ้องหน้าจอทุกๆ 45 นาที ช่วยให้สมองจัดเก็บความจำได้ดีกว่าการอ่านรวดเดียวและการพักด้วยการไถโซเชียล"
+      },
+      {
+        id: 87, part: "R", pid: "p3", skill: "Reading: Scanning Details",
+        q: "According to paragraph 1, what typically happens after 45 to 50 minutes of intense study?",
+        choices: [
+          "Reading speed and memory recall begin to drop.",
+          "Students become more interested in social media.",
+          "Exam anxiety disappears completely.",
+          "The brain encodes memories twice as fast."
+        ],
+        ans: 0,
+        tag: "Reading: Cause & Effect",
+        cues: ["after about 45 to 50 minutes", "causing reading speed and recall accuracy to decline"],
+        hint: "สแกนหาตัวเลข \"45 to 50 minutes\" ในย่อหน้าแรก แล้วดูผลหลังคำว่า \"causing\"",
+        exp: "ย่อหน้าแรกระบุว่าความล้าทางสมองจะสะสมหลังอ่านเข้มข้น 45–50 นาที ทำให้ความเร็วในการอ่านและความแม่นยำในการจำลดลง (decline = drop)"
+      },
+      {
+        id: 88, part: "R", pid: "p3", skill: "Reading: Scanning Details",
+        q: "In the study of 180 undergraduates, which group showed the best delayed retention scores?",
+        choices: [
+          "Students who studied for four hours without stopping",
+          "Students who checked social media for five minutes every hour",
+          "Students who took five-minute screen-free breaks every 45 minutes",
+          "Students who studied only right before going to sleep"
+        ],
+        ans: 2,
+        tag: "Reading: เปรียบเทียบกลุ่มทดลอง",
+        cues: ["five-minute screen-free break every 45 minutes scored 14 percent higher"],
+        hint: "ดูกลุ่มที่ได้คะแนน \"14 percent higher\" ในย่อหน้าที่ 2",
+        exp: "กลุ่มนักศึกษาที่พัก 5 นาทีแบบไม่ใช้หน้าจอทุกๆ 45 นาที ทำคะแนนความจำระยะยาวได้สูงกว่ากลุ่มอ่านรวดเดียวถึง 14%"
+      },
+      {
+        id: 89, part: "R", pid: "p3", skill: "Reading: Reference",
+        q: "In paragraph 3, what does the word \"it\" in \"preventing it from resting\" refer to?",
+        choices: [
+          "fresh stimuli",
+          "the prefrontal cortex",
+          "physical movement",
+          "delayed retention"
+        ],
+        ans: 1,
+        tag: "Reading: Pronoun Reference",
+        cues: ["keeps the prefrontal cortex overloaded with fresh stimuli, preventing it from resting"],
+        hint: "อ่านประโยคสุดท้ายของย่อหน้าที่ 3 ให้ครบ: อะไรที่ถูกกระตุ้นจนเกินรับไหว (overloaded) จึงพักไม่ได้?",
+        exp: "คำว่า \"it\" อ้างถึง \"the prefrontal cortex\" (สมองส่วนหน้า) ซึ่งถูกกระตุ้นด้วยข้อมูลใหม่จากแจ้งเตือนจนไม่ได้พักผ่อน"
+      },
+      {
+        id: 90, part: "R", pid: "p3", skill: "Reading: Vocab in Context",
+        q: "In paragraph 3, the word \"consolidate\" is closest in meaning to _____.",
+        choices: ["erase", "strengthen", "ignore", "delay"],
+        ans: 1,
+        tag: "Reading: ศัพท์จากบริบท",
+        cues: ["allows the brain to consolidate newly encoded memories"],
+        hint: "การพักสั้นๆ เป็นผลดีต่อความจำ — สมองจะทำอะไรกับความจำที่เพิ่งเรียนรู้ (newly encoded memories)? ตัดคำเชิงลบออกให้หมด!",
+        exp: "\"consolidate\" ในบริบทประสาทวิทยาแปลว่า รวบรวม/ทำให้มั่นคงแข็งแรง (strengthen) ส่วน erase, ignore, delay เป็นความหมายเชิงลบทั้งหมด"
+      },
+      {
+        id: 91, part: "R", pid: "p4", skill: "Reading: Scanning Details",
+        q: "How much less water can vertical farms use compared to open-field farms?",
+        choices: ["Up to 18 percent", "Up to 45 percent", "Up to 70 percent", "Up to 90 percent"],
+        ans: 3,
+        tag: "Reading: Scan ตัวเลข",
+        cues: ["use up to 90 percent less water than open-field farms"],
+        hint: "สแกนหาคำว่า \"water\" และเครื่องหมายเปอร์เซ็นต์ในย่อหน้าที่ 2",
+        exp: "ย่อหน้าที่ 2 ระบุชัดเจนว่าฟาร์มแนวตั้งระบบไฮโดรโปนิกส์แบบปิดใช้น้ำน้อยกว่าแปลงเปิดสูงสุดถึง 90%"
+      },
+      {
+        id: 92, part: "R", pid: "p4", skill: "Reading: Scanning Details",
+        q: "What is mentioned as a major challenge for vertical farming in tropical climates?",
+        choices: [
+          "A shortage of supermarket buyers",
+          "High electricity costs for lighting and cooling",
+          "Excessive agricultural runoff into rivers",
+          "An inability to grow leafy greens and herbs"
+        ],
+        ans: 1,
+        tag: "Reading: Scan อุปสรรค (Despite)",
+        cues: ["high electricity costs for artificial lighting and cooling remain a major obstacle"],
+        hint: "หาคำสัญญาณบอกข้อจำกัด \"Despite these advantages\" ในย่อหน้าที่ 3",
+        exp: "ย่อหน้าที่ 3 ระบุชัดว่าค่าไฟฟ้าที่สูงสำหรับไฟ LED และระบบทำความเย็นเป็นอุปสรรคหลัก (major obstacle) โดยเฉพาะในเขตร้อน"
+      },
+      {
+        id: 93, part: "R", pid: "p4", skill: "Reading: Inference",
+        q: "Which crop would analysts consider MOST suitable for vertical farming?",
+        choices: ["Rice", "Wheat", "Fresh basil", "Corn"],
+        ans: 2,
+        tag: "Reading: Scan ตัวอย่างพืช",
+        cues: ["most viable for fast-growing, high-value produce such as basil, lettuce, and microgreens"],
+        hint: "ดูประโยคสุดท้ายของย่อหน้าที่ 3 — พืชชนิดไหนถูกยกตัวอย่างว่าคุ้มค่าที่สุด (most viable)?",
+        exp: "นักวิเคราะห์ระบุว่าฟาร์มแนวตั้งยังไม่แทนที่ข้าวหรือธัญพืช แต่เหมาะที่สุดกับพืชโตไวและมูลค่าสูง เช่น โหระพา (basil), ผักกาดหอม และไมโครกรีน"
+      },
+      {
+        id: 94, part: "R", pid: "p4", skill: "Reading: Vocab in Context",
+        q: "In paragraph 2, the word \"shield\" is closest in meaning to _____.",
+        choices: ["expose", "protect", "measure", "transport"],
+        ans: 1,
+        tag: "Reading: ศัพท์จากบริบท",
+        cues: ["shield crops from droughts, floods, and unexpected heatwaves"],
+        hint: "ดูคำว่า \"___ crops from droughts, floods\" — การปลูกในอาคารทำหน้าที่ \"โล่/ปกป้อง\" พืชจากภัยแล้งและน้ำท่วม",
+        exp: "\"shield ... from\" แปลว่า ปกป้องจากอันตราย ตรงกับคำว่า \"protect\""
+      },
+      {
+        id: 95, part: "R", pid: "p4", skill: "Reading: Tone / Attitude",
+        q: "What is the author's overall tone toward vertical farming?",
+        choices: [
+          "Completely negative and dismissive",
+          "Balanced, noting both strong benefits and practical limits",
+          "Humorous and sarcastic",
+          "Urgent, demanding that all traditional farms close immediately"
+        ],
+        ans: 1,
+        tag: "Reading: โทนของผู้เขียน",
+        cues: ["promising supplement", "Despite these advantages"],
+        hint: "สังเกตโครงสร้างบทความ: ย่อหน้า 2 พูดถึงข้อดีหลายข้อ ส่วนย่อหน้า 3 พูดถึงข้อจำกัดอย่างตรงไปตรงมา → โทนแบบไหน?",
+        exp: "ผู้เขียนนำเสนอทั้งข้อดี (ประหยัดน้ำ ป้องกันภัยธรรมชาติ เก็บเกี่ยวได้ทั้งปี) และข้อจำกัด (ค่าไฟสูง ไม่แทนที่นาข้าว) จึงเป็นโทนที่สมดุลและเป็นกลาง (Balanced)"
+      },
+      {
+        id: 96, part: "R", pid: "p5", skill: "Reading: Scanning Details",
+        q: "Which lamp is the most affordable model reviewed by the lab?",
+        choices: [
+          "BrightBeam S1",
+          "Lumina Pro",
+          "EcoArc Flex",
+          "All three cost the same amount"
+        ],
+        ans: 0,
+        tag: "Reading: เปรียบเทียบราคา",
+        cues: ["BrightBeam S1 (790 baht)", "Lumina Pro (1,190 baht)", "EcoArc Flex (1,450 baht)"],
+        hint: "\"most affordable\" แปลว่าราคาย่อมเยาที่สุด — เทียบราคาทั้ง 3 รุ่นในย่อหน้าแรก",
+        exp: "BrightBeam S1 ราคา 790 บาท ถูกที่สุดในสามรุ่น (Lumina Pro 1,190 บาท และ EcoArc Flex 1,450 บาท)"
+      },
+      {
+        id: 97, part: "R", pid: "p5", skill: "Reading: Scanning Details",
+        q: "What is a drawback of the BrightBeam S1?",
+        choices: [
+          "It cannot be folded for travel.",
+          "Its base is too heavy for small desks.",
+          "Its battery lasts only three hours at full brightness.",
+          "It does not use LED lighting."
+        ],
+        ans: 2,
+        tag: "Reading: หาข้อเสีย (though)",
+        cues: ["though its battery lasts only three hours at maximum brightness"],
+        hint: "สแกนหาคำเชื่อมแสดงข้อเสีย \"though\" ในประโยคที่พูดถึง BrightBeam S1 (ย่อหน้าที่ 2)",
+        exp: "ข้อจำกัดของ BrightBeam S1 คือแบตเตอรี่อยู่ได้เพียง 3 ชั่วโมงเมื่อเปิดความสว่างสูงสุด"
+      },
+      {
+        id: 98, part: "R", pid: "p5", skill: "Reading: Inference",
+        q: "Which lamp would be the BEST choice for a student who wants a warm reading light on a dorm desk and doesn't need battery power?",
+        choices: [
+          "BrightBeam S1",
+          "Lumina Pro",
+          "EcoArc Flex",
+          "None of the reviewed models"
+        ],
+        ans: 1,
+        tag: "Reading: จับคู่ความต้องการ",
+        cues: ["Lumina Pro plugs directly into a wall outlet", "warm reading mode", "best all-around value for dorm desks"],
+        hint: "สแกนหาคำว่า \"warm reading mode\" และ \"dorm desks\" ในย่อหน้าที่ 2",
+        exp: "Lumina Pro เสียบปลั๊กไฟบ้านโดยตรง มีโหมดแสงอุ่นสำหรับอ่านหนังสือ (warm reading mode) และถูกแนะนำว่าคุ้มค่าที่สุดสำหรับโต๊ะหอพัก"
+      },
+      {
+        id: 99, part: "R", pid: "p5", skill: "Reading: Scanning Details",
+        q: "Which feature is unique to the EcoArc Flex?",
+        choices: [
+          "USB-C rechargeable battery",
+          "Five manual color presets",
+          "Automatic ambient-light sensor and wireless charging pad",
+          "Foldable lightweight plastic arm"
+        ],
+        ans: 2,
+        tag: "Reading: Scan คุณสมบัติเด่น",
+        cues: ["EcoArc Flex includes an automatic ambient-light sensor", "built-in wireless charging pad"],
+        hint: "ดูย่อหน้าสุดท้าย (ย่อหน้าที่ 3) ว่า EcoArc Flex มีฟีเจอร์อะไรเพิ่มเติม",
+        exp: "EcoArc Flex มีเซนเซอร์ปรับความสว่างอัตโนมัติตามแสงห้องและแท่นชาร์จไร้สายในตัวที่ฐานโคมไฟ"
+      },
+      {
+        id: 100, part: "R", pid: "p5", skill: "Reading: Inference",
+        q: "Why might a student with a very small study table avoid buying the EcoArc Flex?",
+        choices: [
+          "Its beam causes severe eye glare.",
+          "Its heavy metal base occupies a lot of desk space.",
+          "It requires an expensive wall adapter sold separately.",
+          "It shuts off automatically after three hours."
+        ],
+        ans: 1,
+        tag: "Reading: ข้อควรระวัง",
+        cues: ["heavy metal base takes up considerable desk space", "compact study tables"],
+        hint: "อ่านประโยคสุดท้ายของย่อหน้าที่ 3 — สังเกตคำว่า \"compact study tables\" (โต๊ะขนาดกะทัดรัด)",
+        exp: "ประโยคสุดท้ายระบุว่าฐานโลหะที่หนักของ EcoArc Flex กินพื้นที่บนโต๊ะค่อนข้างมาก จึงอาจไม่เหมาะกับนักศึกษาที่มีโต๊ะอ่านหนังสือขนาดเล็ก"
+      }
+    ];
+
+    // Deterministically balance A/B/C/D answer distribution across all 5 parts
+    // while preserving natural ordering for fixed questions.
+    (function balanceAnswerSlots() {
+      const FIXED_IDS = new Set([54, 77, 80, 91, 96, 98]);
+      const targets = {
+        L: [5, 5, 5, 5],
+        C: [5, 5, 5, 5],
+        S: [5, 5, 5, 5],
+        V: [4, 4, 4, 3],
+        R: [6, 6, 6, 7]
+      };
+      const counts = {
+        L: [0, 0, 0, 0],
+        C: [0, 0, 0, 0],
+        S: [0, 0, 0, 0],
+        V: [0, 0, 0, 0],
+        R: [0, 0, 0, 0]
+      };
+
+      for (const q of QUESTIONS) {
+        if (FIXED_IDS.has(q.id)) counts[q.part][q.ans] += 1;
+      }
+
+      for (const q of QUESTIONS) {
+        if (FIXED_IDS.has(q.id)) continue;
+        const c = counts[q.part];
+        const t = targets[q.part];
+        const startSlot = (q.id * 3 + q.ans) % 4;
+        let chosenSlot = q.ans;
+        for (let offset = 0; offset < 4; offset++) {
+          const cand = (startSlot + offset) % 4;
+          if (c[cand] < t[cand]) {
+            chosenSlot = cand;
+            break;
+          }
+        }
+        if (chosenSlot !== q.ans) {
+          const tmp = q.choices[chosenSlot];
+          q.choices[chosenSlot] = q.choices[q.ans];
+          q.choices[q.ans] = tmp;
+          q.ans = chosenSlot;
+        }
+        c[q.ans] += 1;
+      }
+    })();
+
+    // =========================================================================
+    // 3. WEB SPEECH TTS ENGINE FOR LISTENING PART
+    // =========================================================================
+    const tts = {
+      supported: typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined",
+      voices: [],
+      accent: "auto",     // 'auto' | 'en-US' | 'en-GB'
+      rate: 0.95,         // 0.8 | 0.95 | 1.1
+      playingTrackId: null,
+      activeLineIdx: -1,
+      token: 0
+    };
+
+    function loadVoices() {
+      if (!tts.supported) return;
+      try {
+        tts.voices = window.speechSynthesis.getVoices() || [];
+      } catch (e) {
+        tts.voices = [];
+      }
+    }
+    loadVoices();
+    if (tts.supported && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickVoice(role) {
+      if (!tts.voices.length) loadVoices();
+      let pool = tts.voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      if (tts.accent !== "auto") {
+        const exact = pool.filter(v => v.lang.toLowerCase().startsWith(tts.accent.toLowerCase()));
+        if (exact.length) pool = exact;
+      }
+      if (!pool.length) return null;
+      if (role === "male") {
+        const m = pool.find(v => /male|david|daniel|alex|mark|george|arthur|ryan|guy/i.test(v.name));
+        if (m) return m;
+      }
+      if (role === "female") {
+        const f = pool.find(v => /female|samantha|victoria|zira|karen|serena|aria|jenny|susan|moira/i.test(v.name));
+        if (f) return f;
+      }
+      return pool[0];
+    }
+
+    function stopAudio(shouldRender) {
+      tts.token += 1;
+      const wasPlaying = tts.playingTrackId !== null;
+      tts.playingTrackId = null;
+      tts.activeLineIdx = -1;
+      if (tts.supported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (shouldRender && wasPlaying && state.view === "quiz") {
+        updateAudioStatusUI();
+      }
+    }
+
+    function playTrack(tid) {
+      const track = AUDIO_TRACKS[tid];
+      if (!track) return;
+
+      // Toggle off if already playing same track
+      if (tts.playingTrackId === tid) {
+        stopAudio(true);
+        return;
+      }
+
+      // Exam mode limit: max 2 listens per track
+      const plays = state.playCounts[tid] || 0;
+      if (state.mode === "exam" && plays >= 2) {
+        return;
+      }
+
+      if (!tts.supported) {
+        // Fallback: automatically reveal transcript so user can still practice
+        state.transcriptOpen = true;
+        renderQuiz();
+        return;
+      }
+
+      stopAudio(false);
+      const myToken = ++tts.token;
+      tts.playingTrackId = tid;
+      tts.activeLineIdx = 0;
+      state.playCounts[tid] = plays + 1;
+      saveState();
+      updateAudioStatusUI();
+
+      function speakLine(idx) {
+        if (myToken !== tts.token) return;
+        if (idx >= track.lines.length) {
+          tts.playingTrackId = null;
+          tts.activeLineIdx = -1;
+          updateAudioStatusUI();
+          return;
+        }
+        tts.activeLineIdx = idx;
+        updateAudioStatusUI();
+        const line = track.lines[idx];
+        const u = new SpeechSynthesisUtterance(line.text);
+        const voice = pickVoice(line.role);
+        if (voice) {
+          u.voice = voice;
+          u.lang = voice.lang;
+        } else {
+          u.lang = tts.accent === "auto" ? "en-US" : tts.accent;
+        }
+        u.rate = tts.rate;
+        // Subtle pitch distinction when browser only has one English voice
+        u.pitch = line.role === "male" ? 0.92 : 1.06;
+        u.onend = () => {
+          if (myToken !== tts.token) return;
+          setTimeout(() => speakLine(idx + 1), 320);
+        };
+        u.onerror = () => {
+          if (myToken !== tts.token) return;
+          tts.playingTrackId = null;
+          tts.activeLineIdx = -1;
+          updateAudioStatusUI();
+        };
+        try {
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          tts.playingTrackId = null;
+          tts.activeLineIdx = -1;
+          updateAudioStatusUI();
+        }
+      }
+
+      speakLine(0);
+    }
+
+    function updateAudioStatusUI() {
+      const q = getCurrentQuestion();
+      if (!q || !q.tid) return;
+      const playBtn = document.getElementById("btn-play-audio");
+      const statusBox = document.getElementById("audio-live-status");
+      const countLabel = document.getElementById("audio-play-count");
+      const isPlaying = tts.playingTrackId === q.tid;
+      const plays = state.playCounts[q.tid] || 0;
+      const track = AUDIO_TRACKS[q.tid];
+      const examLimitReached = state.mode === "exam" && plays >= 2 && !isPlaying;
+
+      if (playBtn) {
+        playBtn.disabled = examLimitReached;
+        playBtn.innerHTML = isPlaying
+          ? `<span aria-hidden="true">⏹</span><span>หยุดเสียง</span>`
+          : examLimitReached
+            ? `<span aria-hidden="true">🔒</span><span>ฟังครบ 2 รอบแล้ว</span>`
+            : `<span aria-hidden="true">▶</span><span>${plays > 0 ? "ฟังอีกครั้ง" : "กดเล่นเสียง"}</span>`;
+      }
+      if (countLabel) {
+        countLabel.textContent = state.mode === "exam"
+          ? `ฟังแล้ว ${plays}/2 รอบ`
+          : `ฟังไปแล้ว ${plays} รอบ`;
+      }
+      if (statusBox) {
+        if (isPlaying && track && track.lines[tts.activeLineIdx]) {
+          const sp = track.lines[tts.activeLineIdx].speaker;
+          statusBox.innerHTML = `
+            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="font-semibold text-[var(--primary)]">กำลังพูด: ${escapeHtml(sp)} (ท่อน ${tts.activeLineIdx + 1}/${track.lines.length})</span>
+          `;
+        } else {
+          statusBox.innerHTML = tts.supported
+            ? `<span class="text-[var(--muted-foreground)]">กดปุ่มเล่นเสียงเพื่อฟังข้อสอบ (แนะนำให้อ่านโจทย์และตัวเลือกก่อนกดฟัง)</span>`
+            : `<span style="color:var(--warning);">เบราว์เซอร์นี้ไม่รองรับเสียง TTS อัตโนมัติ — สามารถกดดู Transcript ด้านล่างเพื่อฝึกทำได้</span>`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. STATE MANAGEMENT (WITH LOCALSTORAGE PERSISTENCE)
+    // =========================================================================
+    const STORAGE_KEY = "kept_kku_100_mock_v2";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const state = {
+      view: "home",            // 'home' | 'quiz' | 'result'
+      mode: "practice",        // 'practice' | 'exam'
+      scope: "ALL",            // 'ALL' (100) | 'WRITTEN' (80) | 'L' | 'C' | 'S' | 'V' | 'R' | 'WRONG'
+      shuffle: false,
+      queue: [],
+      currentIdx: 0,
+      answers: {},
+      checked: {},
+      flags: {},
+      hintsUsed: {},
+      playCounts: {},          // { [tid]: number }
+      hintOpen: false,
+      transcriptOpen: false,
+      timerSec: 120 * 60,
+      timerHandle: null,
+      submitted: false,
+      resultFilter: "all",
+      mobilePassageOpen: true
+    };
+
+    function saveState() {
+      try {
+        const snapshot = {
+          view: state.view,
+          mode: state.mode,
+          scope: state.scope,
+          shuffle: state.shuffle,
+          queue: state.queue,
+          currentIdx: state.currentIdx,
+          answers: state.answers,
+          checked: state.checked,
+          flags: state.flags,
+          hintsUsed: state.hintsUsed,
+          playCounts: state.playCounts,
+          timerSec: state.timerSec,
+          submitted: state.submitted
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      } catch (e) {}
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.queue) && parsed.queue.length > 0) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    const qById = new Map(QUESTIONS.map(q => [q.id, q]));
+
+    function getActiveQuestions() {
+      return state.queue.map(id => qById.get(id)).filter(Boolean);
+    }
+
+    function getCurrentQuestion() {
+      return qById.get(state.queue[state.currentIdx]);
+    }
+
+    // =========================================================================
+    // 5. UTILITIES & HIGHLIGHTING ENGINE
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(rawText, cues, active, fillBlankText) {
+      let html = escapeHtml(rawText);
+      if (active && Array.isArray(cues) && cues.length > 0) {
+        const sorted = [...cues].sort((a, b) => b.length - a.length);
+        for (const cue of sorted) {
+          const escCue = escapeHtml(cue);
+          if (!escCue) continue;
+          const re = new RegExp(`(${escapeRegex(escCue)})`, "g");
+          html = html.replace(re, '<mark class="cue-mark">$1</mark>');
+        }
+      }
+      const blankDisplay = fillBlankText ? escapeHtml(fillBlankText) : "______";
+      html = html.replace(/_____/g, `<span class="blank-slot">${blankDisplay}</span>`);
+      return html;
+    }
+
+    function estimateCEFR(pct) {
+      if (pct >= 85) return { level: "C1", label: "Advanced (ดีเยี่ยม)", desc: "พร้อมสอบ KEPT-X ในระดับคะแนนสูงมาก ผ่านเกณฑ์ทุกคณะ/ระดับบัณฑิตศึกษา" };
+      if (pct >= 70) return { level: "B2", label: "Upper-Intermediate (ดีมาก)", desc: "ผ่านเกณฑ์มาตรฐาน มข. อย่างมั่นใจ แม่นยำทั้งการฟัง โครงสร้าง และการอ่าน" };
+      if (pct >= 55) return { level: "B1", label: "Intermediate (ปานกลาง)", desc: "พื้นฐานดี หากเก็บจุดอ่อนเรื่อง Listening กับดักเวลา, Tense และ Phrasal Verbs เพิ่ม จะขยับสู่ B2 ได้ไม่ยาก" };
+      if (pct >= 40) return { level: "A2", label: "Elementary (กำลังพัฒนา)", desc: "แนะนำให้ทบทวนสูตร 6 หัวใจ Tense และฝึกพาร์ท Conversation กับ Listening ให้คุ้นหูมากขึ้น" };
+      return { level: "A1", label: "Beginner (เริ่มต้น)", desc: "เริ่มฝึกทีละพาร์ทในโหมดใบ้เทคนิค และเปิด Transcript เทียบเสียงควบคู่กับคู่มือสูตรลัด" };
+    }
+
+    function stopTimer() {
+      if (state.timerHandle) {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (state.mode !== "exam" || state.submitted) return;
+      state.timerHandle = setInterval(() => {
+        state.timerSec -= 1;
+        const el = document.getElementById("timer-display");
+        if (el) el.textContent = formatTime(state.timerSec);
+        if (state.timerSec <= 300) {
+          const pill = document.getElementById("timer-pill");
+          if (pill) pill.classList.add("tint-error");
+        }
+        if (state.timerSec <= 0) {
+          stopTimer();
+          finishExam();
+        } else if (state.timerSec % 10 === 0) {
+          saveState();
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 6. SESSION FLOW ACTIONS
+    // =========================================================================
+    function startSession(opts) {
+      stopAudio(false);
+      stopTimer();
+      state.mode = opts.mode || "practice";
+      state.scope = opts.scope || "ALL";
+      state.shuffle = !!opts.shuffle;
+
+      let list;
+      if (opts.customIds && opts.customIds.length) {
+        list = [...opts.customIds];
+      } else if (state.scope === "ALL") {
+        list = QUESTIONS.map(q => q.id);
+      } else if (state.scope === "WRITTEN") {
+        list = QUESTIONS.filter(q => q.part !== "L").map(q => q.id);
+      } else {
+        list = QUESTIONS.filter(q => q.part === state.scope).map(q => q.id);
+      }
+
+      if (state.shuffle) {
+        // Keep Listening multi-question tracks and Reading passages grouped cleanly
+        const shufflePartIds = (p) => {
+          const ids = list.filter(id => qById.get(id).part === p);
+          if (p === "R" || p === "L") return ids;
+          return shuffleArray(ids);
+        };
+        if (state.scope === "ALL" || state.scope === "WRITTEN") {
+          list = PART_ORDER.flatMap(shufflePartIds);
+        } else if (state.scope !== "R" && state.scope !== "L") {
+          list = shuffleArray(list);
+        }
+      }
+
+      state.queue = list;
+      state.currentIdx = 0;
+      state.answers = {};
+      state.checked = {};
+      state.flags = {};
+      state.hintsUsed = {};
+      state.playCounts = {};
+      state.hintOpen = false;
+      state.transcriptOpen = false;
+      state.submitted = false;
+      state.resultFilter = "all";
+
+      // Suggested time: 120 min (Full 100), 90 min (Written 80), ~1.2 min/Q for single parts
+      state.timerSec =
+        state.scope === "ALL" ? 120 * 60 :
+        state.scope === "WRITTEN" ? 90 * 60 :
+        Math.max(15, Math.round(list.length * 1.2)) * 60;
+
+      state.view = "quiz";
+      saveState();
+      if (state.mode === "exam") startTimer();
+      render();
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function resumeSession() {
+      const saved = loadSavedState();
+      if (!saved) return;
+      Object.assign(state, saved);
+      state.playCounts = saved.playCounts || {};
+      state.hintOpen = false;
+      state.transcriptOpen = false;
+      if (state.view === "quiz" && state.mode === "exam" && !state.submitted) {
+        startTimer();
+      }
+      render();
+    }
+
+    function selectAnswer(qid, choiceIdx) {
+      if (state.submitted) return;
+      if (state.mode === "practice" && state.checked[qid]) return;
+      state.answers[qid] = choiceIdx;
+      if (state.mode === "practice") {
+        state.checked[qid] = true;
+      }
+      saveState();
+      renderQuiz();
+      updateHeaderChrome();
+    }
+
+    function toggleHint() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (state.mode === "exam" && !state.submitted) return;
+      state.hintOpen = !state.hintOpen;
+      if (state.hintOpen) {
+        state.hintsUsed[q.id] = true;
+        saveState();
+      }
+      renderQuiz();
+    }
+
+    function toggleTranscript() {
+      if (state.mode === "exam" && !state.submitted && tts.supported) return;
+      state.transcriptOpen = !state.transcriptOpen;
+      renderQuiz();
+    }
+
+    function toggleFlag(qid) {
+      if (state.flags[qid]) delete state.flags[qid];
+      else state.flags[qid] = true;
+      saveState();
+      renderQuiz();
+    }
+
+    function goToIndex(idx) {
+      if (idx < 0 || idx >= state.queue.length) return;
+      const prevQ = getCurrentQuestion();
+      const nextQ = qById.get(state.queue[idx]);
+      // Stop audio if moving to a different track or non-listening question
+      if (!nextQ || !prevQ || prevQ.tid !== nextQ.tid) {
+        stopAudio(false);
+        state.transcriptOpen = false;
+      }
+      state.currentIdx = idx;
+      state.hintOpen = false;
+      saveState();
+      renderQuiz();
+      updateHeaderChrome();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function finishExam() {
+      stopAudio(false);
+      stopTimer();
+      state.submitted = true;
+      state.view = "result";
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 7. HEADER & MODALS
+    // =========================================================================
+    function updateHeaderChrome() {
+      const timerPill = document.getElementById("timer-pill");
+      const navBtn = document.getElementById("btn-open-nav");
+      const finishBtn = document.getElementById("btn-finish-top");
+      const cheatBtn = document.getElementById("btn-cheat-sheet");
+      const headerSub = document.getElementById("header-sub");
+
+      if (state.view === "quiz") {
+        const answeredCount = state.queue.filter(id => state.answers[id] !== undefined).length;
+        document.getElementById("nav-progress-label").textContent = `${answeredCount}/${state.queue.length}`;
+        navBtn.classList.remove("hidden");
+        navBtn.classList.add("flex");
+        finishBtn.classList.remove("hidden");
+        headerSub.textContent = state.mode === "exam" ? "โหมดจำลองสอบจริง" : "โหมดฝึกทำพร้อมใบ้เทคนิค";
+
+        if (state.mode === "exam") {
+          timerPill.classList.remove("hidden");
+          timerPill.classList.add("flex");
+          document.getElementById("timer-display").textContent = formatTime(state.timerSec);
+          cheatBtn.classList.add("hidden");
+        } else {
+          timerPill.classList.add("hidden");
+          timerPill.classList.remove("flex");
+          cheatBtn.classList.remove("hidden");
+        }
+      } else {
+        timerPill.classList.add("hidden");
+        timerPill.classList.remove("flex");
+        navBtn.classList.add("hidden");
+        navBtn.classList.remove("flex");
+        finishBtn.classList.add("hidden");
+        cheatBtn.classList.remove("hidden");
+        headerSub.textContent = "ครบ 5 พาร์ท 100 ข้อ (Listening + ข้อเขียน)";
+      }
+    }
+
+    function openNavModal() {
+      const body = document.getElementById("nav-grid-body");
+      const answeredCount = state.queue.filter(id => state.answers[id] !== undefined).length;
+      document.getElementById("nav-summary").textContent = `ทำแล้ว ${answeredCount} จาก ${state.queue.length} ข้อ • แตะเพื่อข้ามไปยังข้อนั้น`;
+
+      const partKeys = PART_ORDER.filter(p => state.queue.some(id => qById.get(id).part === p));
+      let html = "";
+      for (const pk of partKeys) {
+        const part = PARTS[pk];
+        const items = state.queue
+          .map((id, idx) => ({ id, idx, q: qById.get(id) }))
+          .filter(x => x.q.part === pk);
+
+        html += `<div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold">${part.name} <span class="text-[var(--muted-foreground)] font-normal">(${items.length} ข้อ)</span></span>
+          </div>
+          <div class="grid grid-cols-8 sm:grid-cols-10 gap-1.5">`;
+
+        for (const item of items) {
+          const isCurr = item.idx === state.currentIdx;
+          const ans = state.answers[item.id];
+          const isChecked = state.mode === "practice" && state.checked[item.id];
+          let cls = "nav-dot h-8 rounded-lg text-xs font-medium flex items-center justify-center";
+          if (isCurr) cls += " is-current";
+          if (isChecked) {
+            cls += ans === item.q.ans ? " is-correct" : " is-wrong";
+          } else if (ans !== undefined) {
+            cls += " is-answered";
+          }
+          if (state.flags[item.id]) cls += " is-flagged";
+          html += `<button class="${cls}" data-nav-idx="${item.idx}">${item.idx + 1}</button>`;
+        }
+        html += `</div></div>`;
+      }
+      body.innerHTML = html;
+      body.querySelectorAll("[data-nav-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeNavModal();
+          goToIndex(Number(btn.dataset.navIdx));
+        });
+      });
+      document.getElementById("modal-nav").classList.remove("hidden");
+    }
+
+    function closeNavModal() {
+      document.getElementById("modal-nav").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 8. VIEW RENDERERS
+    // =========================================================================
+    function render() {
+      updateHeaderChrome();
+      if (state.view === "home") renderHome();
+      else if (state.view === "quiz") renderQuiz();
+      else renderResult();
+    }
+
+    function scopeLabel(scope) {
+      if (scope === "ALL") return "ครบชุด 100 ข้อ";
+      if (scope === "WRITTEN") return "ข้อเขียน 80 ข้อ";
+      if (scope === "WRONG") return "ทบทวนข้อผิด";
+      return "พาร์ท " + (PARTS[scope]?.name || scope);
+    }
+
+    function renderHome() {
+      const main = document.getElementById("main-view");
+      const saved = loadSavedState();
+      const hasSaved = saved && !saved.submitted && saved.queue.length > 0;
+      const savedAnswered = hasSaved ? saved.queue.filter(id => saved.answers[id] !== undefined).length : 0;
+
+      main.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Card -->
+          <section class="surface-card rounded-2xl p-5 sm:p-7">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-3 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="tint-primary px-2.5 py-0.5 rounded-full font-semibold">ครบ 5 พาร์ท • 100 ข้อ (รวม Listening)</span>
+                  <span class="surface-subtle px-2.5 py-0.5 rounded-full text-[var(--muted-foreground)]">เลือกทำ 80 ข้อตามคู่มือ หรือครบ 100 ข้อได้</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                  แบบทดสอบเตรียมสอบ KEPT / KEPT-X (มข.)
+                </h1>
+                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  เพิ่ม <strong class="text-[var(--foreground)]">Part 1: Listening (20 ข้อ พร้อมเสียงพูด TTS แยกเสียงชาย–หญิง เลือกสำเนียง US/UK และปรับความเร็วได้)</strong>
+                  ผสานกับพาร์ทข้อเขียน 80 ข้อตามคู่มือ และระบบ <strong class="text-[var(--foreground)]">ใบ้เทคนิคแบบไฮไลต์คีย์เวิร์ด</strong> ครบทุกข้อ
+                </p>
+              </div>
+
+              <!-- Quick Config Panel -->
+              <div class="surface-subtle rounded-xl p-4 w-full lg:w-84 shrink-0 space-y-3">
+                <div>
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">เลือกโหมดการสอบ</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button data-mode="practice" class="mode-opt px-3 py-2 rounded-lg text-xs font-semibold text-center border transition ${state.mode === "practice" ? "btn-primary border-transparent" : "btn-ghost"}">
+                      ฝึกทำ + ใบ้เทคนิค
+                    </button>
+                    <button data-mode="exam" class="mode-opt px-3 py-2 rounded-lg text-xs font-semibold text-center border transition ${state.mode === "exam" ? "btn-primary border-transparent" : "btn-ghost"}">
+                      สอบจริงจับเวลา
+                    </button>
+                  </div>
+                </div>
+
+                <label class="flex items-center justify-between gap-2 text-xs cursor-pointer select-none pt-0.5">
+                  <span class="text-[var(--muted-foreground)]">สลับลำดับข้อสอบ (C / S / V)</span>
+                  <input id="home-shuffle" type="checkbox" ${state.shuffle ? "checked" : ""} class="w-4 h-4 accent-[var(--primary)]" />
+                </label>
+
+                <button id="btn-start-all" class="btn-primary w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                  <span>เริ่มทำครบชุด 100 ข้อ (รวม Listening)</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <button id="btn-start-written" class="btn-secondary w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <span>ทำเฉพาะข้อเขียน 80 ข้อ (ตามคู่มือ 4 พาร์ท)</span>
+                </button>
+
+                ${hasSaved ? `
+                  <button id="btn-resume" class="btn-ghost w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between">
+                    <span>ทำต่อจากรอบเดิม (${scopeLabel(saved.scope)})</span>
+                    <span class="font-mono">${savedAnswered}/${saved.queue.length}</span>
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 Parts Breakdown -->
+          <section class="space-y-3">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="text-base font-bold">เลือกฝึกเฉพาะพาร์ท (5 พาร์ท • รวม 100 ข้อ)</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">แตะที่พาร์ทเพื่อเริ่มฝึกได้ทันที</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              ${PART_ORDER.map(key => {
+                const p = PARTS[key];
+                return `
+                  <button data-start-part="${key}" class="surface-card rounded-2xl p-4 text-left hover:border-[var(--primary)] transition flex flex-col justify-between gap-3 group">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-md" style="background:color-mix(in srgb,${p.colorVar} 16%,transparent);color:${p.colorVar};">Part ${p.order}</span>
+                        <span class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">${p.count} ข้อ</span>
+                      </div>
+                      <div>
+                        <div class="text-base font-bold group-hover:text-[var(--primary)] transition flex items-center gap-1.5">
+                          ${key === "L" ? '<span aria-hidden="true">🎧</span>' : ""}
+                          <span>${p.name}</span>
+                        </div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${p.th}</div>
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs font-semibold text-[var(--primary)]">
+                      <span>ฝึกพาร์ทนี้</span>
+                      <span aria-hidden="true">→</span>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </section>
+
+          <!-- Technique Summary Strip -->
+          <section class="surface-card rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-sm font-bold">จุดเด่นของชุดฝึกสอบ KEPT เวอร์ชันครบ 5 พาร์ท</h2>
+              <button id="btn-home-open-cheat" class="text-xs font-semibold text-[var(--primary)] hover:underline">เปิดอ่านคู่มือสูตรลัดเต็มรูปแบบ →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="surface-subtle rounded-xl p-3 space-y-1">
+                <div class="font-bold flex items-center gap-1.5"><span>🎧</span> Listening เสียงพูดจริง (TTS)</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  ฝึกฟังครบทั้งถาม-ตอบสั้น, บทสนทนาแยกเสียงชาย–หญิง และประกาศ เลือกสำเนียง US/UK ปรับความเร็ว 0.8x–1.1x และเปิดดู Transcript เพื่อเช็กคำที่ฟังพลาดได้
+                </p>
+              </div>
+              <div class="surface-subtle rounded-xl p-3 space-y-1">
+                <div class="font-bold flex items-center gap-1.5"><span>🔍</span> ใบ้เทคนิค + ไฮไลต์คำหน้า–หลังช่องว่าง</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  กดปุ่ม <strong>ใบ้เทคนิค (H)</strong> เพื่อไฮไลต์คีย์เวิร์ดในโจทย์ บทความ หรือ Transcript พร้อมสูตร 6 หัวใจ Tense และกฎเหล็ก Preposition
+                </p>
+              </div>
+              <div class="surface-subtle rounded-xl p-3 space-y-1">
+                <div class="font-bold flex items-center gap-1.5"><span>📊</span> ประเมิน CEFR &amp; ซ่อมเฉพาะข้อผิด</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  สรุปคะแนนแยก 5 พาร์ท + แยกหัวข้อย่อย (Listening, Tense, Phrasal Verbs, Reading) และกดฝึกซ้ำเฉพาะข้อที่ตอบผิดได้ทันที
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+
+      main.querySelectorAll(".mode-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          renderHome();
+        });
+      });
+
+      const shuffleBox = document.getElementById("home-shuffle");
+      shuffleBox.addEventListener("change", () => { state.shuffle = shuffleBox.checked; });
+
+      document.getElementById("btn-start-all").addEventListener("click", () => {
+        startSession({ mode: state.mode, scope: "ALL", shuffle: state.shuffle });
+      });
+
+      document.getElementById("btn-start-written").addEventListener("click", () => {
+        startSession({ mode: state.mode, scope: "WRITTEN", shuffle: state.shuffle });
+      });
+
+      const resumeBtn = document.getElementById("btn-resume");
+      if (resumeBtn) resumeBtn.addEventListener("click", resumeSession);
+
+      main.querySelectorAll("[data-start-part]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          startSession({ mode: state.mode, scope: btn.dataset.startPart, shuffle: state.shuffle });
+        });
+      });
+
+      document.getElementById("btn-home-open-cheat").addEventListener("click", () => {
+        document.getElementById("modal-cheat").classList.remove("hidden");
+      });
+    }
+
+    function renderQuiz() {
+      const main = document.getElementById("main-view");
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const part = PARTS[q.part];
+      const total = state.queue.length;
+      const num = state.currentIdx + 1;
+      const chosen = state.answers[q.id];
+      const isChecked = state.mode === "practice" && !!state.checked[q.id];
+      const isFlagged = !!state.flags[q.id];
+      const isListening = q.part === "L" && q.tid && AUDIO_TRACKS[q.tid];
+      const track = isListening ? AUDIO_TRACKS[q.tid] : null;
+      const isReading = q.part === "R" && q.pid && PASSAGES[q.pid];
+      const passage = isReading ? PASSAGES[q.pid] : null;
+      const showCueHighlight = state.hintOpen || isChecked;
+
+      // Part switcher strip
+      const activeParts = PART_ORDER.filter(pk => state.queue.some(id => qById.get(id).part === pk));
+      const partTabsHtml = activeParts.length > 1 ? `
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          ${activeParts.map(pk => {
+            const p = PARTS[pk];
+            const firstIdx = state.queue.findIndex(id => qById.get(id).part === pk);
+            const pIds = state.queue.filter(id => qById.get(id).part === pk);
+            const done = pIds.filter(id => state.answers[id] !== undefined).length;
+            const active = q.part === pk;
+            return `
+              <button data-jump-part="${firstIdx}" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${active ? "btn-primary" : "btn-ghost"}">
+                <span>${pk === "L" ? "🎧 " : ""}${p.name}</span>
+                <span class="font-mono opacity-80">${done}/${pIds.length}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      ` : "";
+
+      // Listening Audio Player Block
+      let audioCardHtml = "";
+      if (isListening && track) {
+        const canShowTranscript = state.mode === "practice" || isChecked || !tts.supported;
+        const transcriptVisible = canShowTranscript && (state.transcriptOpen || isChecked);
+        const isPlaying = tts.playingTrackId === q.tid;
+        const plays = state.playCounts[q.tid] || 0;
+        const examLimitReached = state.mode === "exam" && plays >= 2 && !isPlaying;
+
+        audioCardHtml = `
+          <div class="surface-subtle rounded-xl p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(track.category)}</div>
+                <div class="text-sm font-bold truncate">${escapeHtml(track.title)}</div>
+              </div>
+              <span id="audio-play-count" class="text-xs font-mono px-2 py-0.5 rounded surface-card text-[var(--muted-foreground)] shrink-0">
+                ${state.mode === "exam" ? `ฟังแล้ว ${plays}/2 รอบ` : `ฟังไปแล้ว ${plays} รอบ`}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-play-audio" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 disabled:opacity-50" ${examLimitReached ? "disabled" : ""}>
+                <span aria-hidden="true">${isPlaying ? "⏹" : examLimitReached ? "🔒" : "▶"}</span>
+                <span>${isPlaying ? "หยุดเสียง" : examLimitReached ? "ฟังครบ 2 รอบแล้ว" : (plays > 0 ? "ฟังอีกครั้ง" : "กดเล่นเสียง")}</span>
+              </button>
+
+              <div class="flex items-center gap-1.5 text-xs ml-auto flex-wrap">
+                <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
+                  สำเนียง
+                  <select id="sel-accent" class="surface-card rounded-lg px-2 py-1.5 text-xs font-semibold text-[var(--foreground)]">
+                    <option value="auto" ${tts.accent === "auto" ? "selected" : ""}>Auto (EN)</option>
+                    <option value="en-US" ${tts.accent === "en-US" ? "selected" : ""}>US</option>
+                    <option value="en-GB" ${tts.accent === "en-GB" ? "selected" : ""}>UK</option>
+                  </select>
+                </label>
+                <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
+                  ความเร็ว
+                  <select id="sel-rate" class="surface-card rounded-lg px-2 py-1.5 text-xs font-semibold text-[var(--foreground)]">
+                    <option value="0.8" ${tts.rate === 0.8 ? "selected" : ""}>0.8x ช้า</option>
+                    <option value="0.95" ${tts.rate === 0.95 ? "selected" : ""}>1.0x ปกติ</option>
+                    <option value="1.1" ${tts.rate === 1.1 ? "selected" : ""}>1.1x เร็ว</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div id="audio-live-status" class="flex items-center gap-2 text-xs min-h-[20px]">
+              ${tts.supported
+                ? `<span class="text-[var(--muted-foreground)]">กดปุ่มเล่นเสียงเพื่อฟังข้อสอบ (แนะนำให้อ่านโจทย์และตัวเลือกก่อนกดฟัง)</span>`
+                : `<span style="color:var(--warning);">เบราว์เซอร์นี้ไม่รองรับเสียง TTS อัตโนมัติ — กดดู Transcript ด้านล่างเพื่อฝึกทำได้</span>`}
+            </div>
+
+            ${canShowTranscript ? `
+              <div class="pt-2 border-t border-[var(--border)]">
+                <button id="btn-toggle-transcript" class="text-xs font-semibold text-[var(--primary)] hover:underline flex items-center gap-1">
+                  <span>${transcriptVisible ? "ซ่อนสคริปต์เสียง (Transcript) ▲" : "เปิดดูสคริปต์เสียง (Transcript) ▼"}</span>
+                </button>
+                ${transcriptVisible ? `
+                  <div class="mt-2.5 surface-card rounded-xl p-3 space-y-2 text-xs sm:text-sm leading-relaxed fade-in">
+                    ${track.lines.map(line => `
+                      <div class="flex items-start gap-2">
+                        <span class="text-xs font-bold px-2 py-0.5 rounded surface-subtle shrink-0 mt-0.5">${escapeHtml(line.speaker)}</span>
+                        <p class="flex-1">${highlightText(line.text, q.cues, showCueHighlight)}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      // Question text formatting
+      let questionBodyHtml = "";
+      if (q.part === "C" && q.q.includes("\n")) {
+        const lines = q.q.split("\n");
+        const fillText = chosen !== undefined ? q.choices[chosen] : null;
+        questionBodyHtml = `<div class="space-y-2.5">${lines.map((line, i) => {
+          const colonIdx = line.indexOf(":");
+          if (colonIdx > 0 && colonIdx < 20) {
+            const speaker = escapeHtml(line.slice(0, colonIdx));
+            const speech = line.slice(colonIdx + 1).trim();
+            return `
+              <div class="flex items-start gap-2.5 ${i === 1 ? "surface-subtle rounded-xl p-3" : ""}">
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md shrink-0 mt-0.5 ${i === 0 ? "tint-primary" : "surface-card"}">${speaker}</span>
+                <p class="text-sm sm:text-base leading-relaxed flex-1">${highlightText(speech, q.cues, showCueHighlight, i === 1 ? fillText : null)}</p>
+              </div>
+            `;
+          }
+          return `<p class="text-sm sm:text-base leading-relaxed">${highlightText(line, q.cues, showCueHighlight, fillText)}</p>`;
+        }).join("")}</div>`;
+      } else {
+        const fillText = chosen !== undefined ? q.choices[chosen] : null;
+        questionBodyHtml = `<p class="text-base sm:text-lg font-medium leading-relaxed">${highlightText(q.q, q.cues, showCueHighlight, fillText)}</p>`;
+      }
+
+      // Choices HTML
+      const choicesHtml = q.choices.map((text, idx) => {
+        let cls = "option-btn w-full text-left rounded-xl p-3 sm:p-3.5 flex items-start gap-3";
+        let badgeStyle = "surface-subtle text-[var(--foreground)]";
+        if (isChecked) {
+          if (idx === q.ans) {
+            cls += " is-correct";
+            badgeStyle = "tint-success";
+          } else if (idx === chosen && chosen !== q.ans) {
+            cls += " is-wrong";
+            badgeStyle = "tint-error";
+          }
+        } else if (idx === chosen) {
+          cls += " is-selected";
+          badgeStyle = "btn-primary";
+        }
+        return `
+          <button class="${cls}" data-choice="${idx}" ${isChecked ? "disabled" : ""}>
+            <span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">${LETTERS[idx]}</span>
+            <span class="text-sm sm:text-[15px] leading-snug flex-1">${escapeHtml(text)}</span>
+            ${isChecked && idx === q.ans ? '<span class="text-xs font-bold shrink-0" style="color:var(--success);">✓ ถูก</span>' : ""}
+            ${isChecked && idx === chosen && chosen !== q.ans ? '<span class="text-xs font-bold shrink-0" style="color:var(--error);">✕ ผิด</span>' : ""}
+          </button>
+        `;
+      }).join("");
+
+      // Hint Panel (Practice mode)
+      const hintBlockHtml = state.mode === "practice" ? `
+        <div class="pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="btn-toggle-hint" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+              <span aria-hidden="true">🔍</span>
+              <span>${state.hintOpen ? "ซ่อนคำใบ้เทคนิค" : "เปิดใบ้เทคนิค (Hint)"}</span>
+              <span class="text-[var(--muted-foreground)] font-normal hidden sm:inline">[H]</span>
+            </button>
+            <button id="btn-flag-q" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 ${isFlagged ? "tint-warning" : ""}">
+              <span aria-hidden="true">${isFlagged ? "⚑" : "⚐"}</span>
+              <span>${isFlagged ? "ปักธงไว้แล้ว" : "ปักธงทบทวน"}</span>
+            </button>
+          </div>
+          ${state.hintOpen ? `
+            <div class="mt-2.5 tint-warning rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5 fade-in">
+              <div class="flex items-center gap-2 font-bold">
+                <span>💡 เทคนิค: ${escapeHtml(q.tag)}</span>
+              </div>
+              <p class="leading-relaxed text-[var(--foreground)]">${escapeHtml(q.hint)}</p>
+              <div class="text-xs text-[var(--muted-foreground)]">
+                * ระบบได้ไฮไลต์คีย์เวิร์ดสำคัญใน${isListening ? "สคริปต์เสียง (เมื่อกดเปิด Transcript)" : isReading ? "บทความ" : "โจทย์"}ให้แล้ว
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      ` : `
+        <div class="flex items-center justify-end">
+          <button id="btn-flag-q" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 ${isFlagged ? "tint-warning" : ""}">
+            <span aria-hidden="true">${isFlagged ? "⚑" : "⚐"}</span>
+            <span>${isFlagged ? "ปักธงไว้แล้ว" : "ปักธงข้อนี้"}</span>
+          </button>
+        </div>
+      `;
+
+      // Practice Explanation Panel
+      const expBlockHtml = isChecked ? `
+        <div class="rounded-xl p-4 space-y-2 fade-in ${chosen === q.ans ? "tint-success" : "tint-error"}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-bold">
+              ${chosen === q.ans ? "✓ ตอบถูกต้อง!" : `✕ ยังไม่ถูก — คำตอบที่ถูกคือข้อ ${LETTERS[q.ans]}`}
+            </div>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded surface-card text-[var(--foreground)]">${escapeHtml(q.tag)}</span>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${escapeHtml(q.exp)}</p>
+        </div>
+      ` : "";
+
+      // Reading Passage Card
+      const passageCardHtml = isReading ? `
+        <aside class="surface-card rounded-2xl overflow-hidden lg:sticky lg:top-20 lg:max-h-[calc(100vh-6.5rem)] flex flex-col">
+          <button id="btn-toggle-passage" class="w-full px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2 text-left lg:cursor-default">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(passage.category)}</div>
+              <div class="text-sm font-bold truncate">${escapeHtml(passage.title)}</div>
+            </div>
+            <span class="lg:hidden text-xs font-semibold text-[var(--primary)] shrink-0">${state.mobilePassageOpen ? "ซ่อนบทความ ▲" : "อ่านบทความ ▼"}</span>
+          </button>
+          <div id="passage-body" class="p-4 sm:p-5 overflow-y-auto space-y-3 text-sm leading-7 ${state.mobilePassageOpen ? "block" : "hidden lg:block"}">
+            ${passage.paragraphs.map((para, pIdx) => `
+              <p class="text-[var(--foreground)]">
+                <span class="text-xs font-mono font-bold text-[var(--muted-foreground)] mr-1.5">[${pIdx + 1}]</span>${highlightText(para, q.cues, showCueHighlight)}
+              </p>
+            `).join("")}
+          </div>
+        </aside>
+      ` : "";
+
+      const progressPct = Math.round((num / total) * 100);
+
+      main.innerHTML = `
+        <div class="space-y-4 fade-in">
+          <div class="space-y-2">
+            ${partTabsHtml}
+            <div class="w-full h-1.5 rounded-full overflow-hidden surface-subtle">
+              <div class="h-full transition-all duration-200" style="width:${progressPct}%;background:var(--primary);"></div>
+            </div>
+          </div>
+
+          <div class="${isReading ? "grid grid-cols-1 lg:grid-cols-12 gap-4 items-start" : "max-w-3xl mx-auto"}">
+            ${isReading ? `<div class="lg:col-span-6">${passageCardHtml}</div>` : ""}
+
+            <section class="${isReading ? "lg:col-span-6" : ""} surface-card rounded-2xl p-4 sm:p-6 space-y-5">
+              <!-- Question Meta Header -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg" style="background:color-mix(in srgb,${part.colorVar} 16%,transparent);color:${part.colorVar};">
+                    Part ${part.order}: ${part.name}
+                  </span>
+                  <span class="text-xs text-[var(--muted-foreground)] font-medium">${escapeHtml(q.skill)}</span>
+                </div>
+                <div class="text-xs font-mono font-bold text-[var(--muted-foreground)]">
+                  ข้อ ${num} / ${total}
+                </div>
+              </div>
+
+              <!-- Listening Player (when Part L) -->
+              ${audioCardHtml}
+
+              <!-- Direction / Stem -->
+              <div class="space-y-3">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(part.instr)}</div>
+                ${questionBodyHtml}
+              </div>
+
+              <!-- Hint & Flag -->
+              ${hintBlockHtml}
+
+              <!-- Choices -->
+              <div class="space-y-2.5" role="radiogroup" aria-label="ตัวเลือกคำตอบ">
+                ${choicesHtml}
+              </div>
+
+              <!-- Practice Explanation -->
+              ${expBlockHtml}
+
+              <!-- Footer Navigation -->
+              <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                <button id="btn-prev" class="btn-ghost px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold disabled:opacity-40" ${state.currentIdx === 0 ? "disabled" : ""}>
+                  ← ข้อก่อนหน้า
+                </button>
+                <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">คีย์ลัด: 1–4 ตอบ · ${isListening ? "P เล่นเสียง · " : ""}H ใบ้ · ←/→ เปลี่ยนข้อ</span>
+                ${state.currentIdx < total - 1 ? `
+                  <button id="btn-next" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+                    ข้อถัดไป →
+                  </button>
+                ` : `
+                  <button id="btn-finish-bottom" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+                    ส่งข้อสอบและดูผล ✓
+                  </button>
+                `}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+
+      // Bind Quiz Events
+      main.querySelectorAll("[data-jump-part]").forEach(btn => {
+        btn.addEventListener("click", () => goToIndex(Number(btn.dataset.jumpPart)));
+      });
+      main.querySelectorAll("[data-choice]").forEach(btn => {
+        btn.addEventListener("click", () => selectAnswer(q.id, Number(btn.dataset.choice)));
+      });
+      const hintBtn = document.getElementById("btn-toggle-hint");
+      if (hintBtn) hintBtn.addEventListener("click", toggleHint);
+      const flagBtn = document.getElementById("btn-flag-q");
+      if (flagBtn) flagBtn.addEventListener("click", () => toggleFlag(q.id));
+      const prevBtn = document.getElementById("btn-prev");
+      if (prevBtn) prevBtn.addEventListener("click", () => goToIndex(state.currentIdx - 1));
+      const nextBtn = document.getElementById("btn-next");
+      if (nextBtn) nextBtn.addEventListener("click", () => goToIndex(state.currentIdx + 1));
+      const finishBottom = document.getElementById("btn-finish-bottom");
+      if (finishBottom) finishBottom.addEventListener("click", confirmAndFinish);
+
+      // Listening Controls
+      const playBtn = document.getElementById("btn-play-audio");
+      if (playBtn) playBtn.addEventListener("click", () => playTrack(q.tid));
+      const accentSel = document.getElementById("sel-accent");
+      if (accentSel) {
+        accentSel.addEventListener("change", () => {
+          tts.accent = accentSel.value;
+          if (tts.playingTrackId === q.tid) stopAudio(true);
+        });
+      }
+      const rateSel = document.getElementById("sel-rate");
+      if (rateSel) {
+        rateSel.addEventListener("change", () => {
+          tts.rate = Number(rateSel.value);
+          if (tts.playingTrackId === q.tid) stopAudio(true);
+        });
+      }
+      const transBtn = document.getElementById("btn-toggle-transcript");
+      if (transBtn) transBtn.addEventListener("click", toggleTranscript);
+
+      const togglePassage = document.getElementById("btn-toggle-passage");
+      if (togglePassage) {
+        togglePassage.addEventListener("click", () => {
+          if (window.innerWidth >= 1024) return;
+          state.mobilePassageOpen = !state.mobilePassageOpen;
+          renderQuiz();
+        });
+      }
+
+      if (isListening) updateAudioStatusUI();
+    }
+
+    function confirmAndFinish() {
+      const unanswered = state.queue.filter(id => state.answers[id] === undefined).length;
+      if (unanswered > 0 && state.mode === "exam") {
+        if (!window.confirm(`ยังมีข้อที่ยังไม่ได้ตอบ ${unanswered} ข้อ ต้องการส่งข้อสอบตอนนี้เลยหรือไม่?`)) {
+          return;
+        }
+      }
+      finishExam();
+    }
+
+    function renderResult() {
+      const main = document.getElementById("main-view");
+      const qs = getActiveQuestions();
+      const total = qs.length;
+      let correct = 0;
+      const wrongIds = [];
+      let hintCount = 0;
+
+      const partStats = {};
+      const skillStats = {};
+
+      for (const q of qs) {
+        const chosen = state.answers[q.id];
+        const isRight = chosen === q.ans;
+        if (isRight) correct += 1;
+        else wrongIds.push(q.id);
+        if (state.hintsUsed[q.id]) hintCount += 1;
+
+        if (!partStats[q.part]) partStats[q.part] = { total: 0, correct: 0 };
+        partStats[q.part].total += 1;
+        if (isRight) partStats[q.part].correct += 1;
+
+        if (!skillStats[q.skill]) skillStats[q.skill] = { total: 0, correct: 0, part: q.part };
+        skillStats[q.skill].total += 1;
+        if (isRight) skillStats[q.skill].correct += 1;
+      }
+
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      const cefr = estimateCEFR(pct);
+
+      const sortedSkills = Object.entries(skillStats)
+        .map(([name, s]) => ({ name, ...s, pct: Math.round((s.correct / s.total) * 100) }))
+        .sort((a, b) => a.pct - b.pct);
+
+      const filteredQs = qs.filter(q => {
+        if (state.resultFilter === "wrong") return state.answers[q.id] !== q.ans;
+        if (state.resultFilter === "flagged") return !!state.flags[q.id];
+        if (state.resultFilter === "hint") return !!state.hintsUsed[q.id];
+        return true;
+      });
+
+      main.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- Summary Banner -->
+          <section class="surface-card rounded-2xl p-5 sm:p-7">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-xl">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="tint-primary px-2.5 py-0.5 rounded-full font-bold">ประเมินระดับ CEFR: ${cefr.level}</span>
+                  <span class="surface-subtle px-2.5 py-0.5 rounded-full text-[var(--muted-foreground)]">${cefr.label}</span>
+                  ${hintCount > 0 ? `<span class="tint-warning px-2.5 py-0.5 rounded-full">ใช้ใบ้เทคนิค ${hintCount} ข้อ</span>` : ""}
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">สรุปผลคะแนนการฝึกสอบ KEPT</h1>
+                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${cefr.desc}</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 shrink-0">
+                <div class="surface-subtle rounded-xl p-3 text-center min-w-[90px]">
+                  <div class="text-xs text-[var(--muted-foreground)]">คะแนนรวม</div>
+                  <div class="text-xl sm:text-2xl font-extrabold font-mono mt-0.5">${correct}/${total}</div>
+                  <div class="text-xs font-semibold text-[var(--primary)]">${pct}%</div>
+                </div>
+                <div class="surface-subtle rounded-xl p-3 text-center min-w-[90px]">
+                  <div class="text-xs text-[var(--muted-foreground)]">ตอบผิด</div>
+                  <div class="text-xl sm:text-2xl font-extrabold font-mono mt-0.5">${wrongIds.length}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">ข้อที่ควรทวน</div>
+                </div>
+                <div class="surface-subtle rounded-xl p-3 text-center min-w-[90px]">
+                  <div class="text-xs text-[var(--muted-foreground)]">CEFR</div>
+                  <div class="text-xl sm:text-2xl font-extrabold mt-0.5 text-[var(--primary)]">${cefr.level}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">ประมาณการ</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap gap-2">
+              ${wrongIds.length > 0 ? `
+                <button id="btn-retry-wrong" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+                  ฝึกซ้ำเฉพาะข้อที่ตอบผิด (${wrongIds.length} ข้อ) →
+                </button>
+              ` : ""}
+              <button id="btn-retake-same" class="btn-secondary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+                ทำชุดเดิมอีกครั้ง
+              </button>
+              <button id="btn-back-home" class="btn-ghost px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+                กลับหน้าหลัก
+              </button>
+            </div>
+          </section>
+
+          <!-- Part & Skill Diagnostics -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+              <h2 class="text-sm font-bold">คะแนนแยกตามพาร์ท</h2>
+              <div class="space-y-3">
+                ${PART_ORDER.filter(pk => partStats[pk]).map(pk => {
+                  const p = PARTS[pk];
+                  const st = partStats[pk];
+                  const pPct = Math.round((st.correct / st.total) * 100);
+                  return `
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="font-semibold">${pk === "L" ? "🎧 " : ""}${p.name} <span class="text-[var(--muted-foreground)] font-normal">(${p.th})</span></span>
+                        <span class="font-mono font-bold">${st.correct}/${st.total} (${pPct}%)</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full overflow-hidden surface-subtle">
+                        <div class="h-full rounded-full" style="width:${pPct}%;background:${p.colorVar};"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+
+            <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+              <h2 class="text-sm font-bold">วิเคราะห์จุดอ่อนรายหัวข้อ (เรียงจากควรซ่อมด่วน)</h2>
+              <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                ${sortedSkills.map(sk => {
+                  const badgeCls = sk.pct < 60 ? "tint-error" : sk.pct < 80 ? "tint-warning" : "tint-success";
+                  const statusTxt = sk.pct < 60 ? "ควรซ่อมด่วน" : sk.pct < 80 ? "พอใช้" : "แม่นยำ";
+                  return `
+                    <div class="surface-subtle rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                      <div class="min-w-0">
+                        <div class="font-semibold truncate">${escapeHtml(sk.name)}</div>
+                        <div class="text-[var(--muted-foreground)]">${PARTS[sk.part].name}</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="font-mono font-bold">${sk.correct}/${sk.total}</span>
+                        <span class="${badgeCls} px-2 py-0.5 rounded-md font-semibold">${statusTxt}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          </div>
+
+          <!-- Detailed Answer Key Review -->
+          <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold">เฉลยละเอียดและเทคนิคทุกข้อ</h2>
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                ${[
+                  ["all", `ทั้งหมด (${total})`],
+                  ["wrong", `ตอบผิด (${wrongIds.length})`],
+                  ["flagged", `ปักธง (${qs.filter(q => state.flags[q.id]).length})`],
+                  ["hint", `ใช้ใบ้ (${hintCount})`]
+                ].map(([val, label]) => `
+                  <button data-res-filter="${val}" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${state.resultFilter === val ? "btn-primary" : "btn-ghost"}">${label}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            ${filteredQs.length === 0 ? `
+              <div class="surface-subtle rounded-xl p-6 text-center text-sm text-[var(--muted-foreground)]">
+                ไม่มีข้อสอบในตัวกรองนี้
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${filteredQs.map(q => {
+                  const idxInQueue = state.queue.indexOf(q.id) + 1;
+                  const chosen = state.answers[q.id];
+                  const isRight = chosen === q.ans;
+                  const track = q.tid ? AUDIO_TRACKS[q.tid] : null;
+                  return `
+                    <article class="surface-subtle rounded-xl p-3.5 sm:p-4 space-y-2.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="font-mono font-bold">ข้อ ${idxInQueue}</span>
+                          <span class="px-2 py-0.5 rounded surface-card text-[var(--muted-foreground)]">${PARTS[q.part].name} · ${escapeHtml(q.skill)}</span>
+                          <span class="px-2 py-0.5 rounded tint-warning">${escapeHtml(q.tag)}</span>
+                        </div>
+                        <span class="font-bold px-2 py-0.5 rounded ${isRight ? "tint-success" : "tint-error"}">
+                          ${isRight ? "✓ ถูก" : chosen === undefined ? "— ไม่ได้ตอบ" : "✕ ผิด"}
+                        </span>
+                      </div>
+
+                      <p class="text-sm font-medium leading-relaxed whitespace-pre-line">${highlightText(q.q, q.cues, true, q.choices[q.ans])}</p>
+
+                      ${track ? `
+                        <div class="surface-card rounded-lg p-2.5 text-xs space-y-1">
+                          <div class="font-bold text-[var(--muted-foreground)]">🎧 Transcript (${escapeHtml(track.title)}):</div>
+                          ${track.lines.map(l => `<div><strong>${escapeHtml(l.speaker)}:</strong> ${highlightText(l.text, q.cues, true)}</div>`).join("")}
+                        </div>
+                      ` : ""}
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                        <div class="rounded-lg p-2 ${isRight ? "tint-success" : "tint-error"}">
+                          <strong>คำตอบของคุณ:</strong> ${chosen !== undefined ? `${LETTERS[chosen]}. ${escapeHtml(q.choices[chosen])}` : "ไม่ได้เลือกคำตอบ"}
+                        </div>
+                        <div class="rounded-lg p-2 tint-success">
+                          <strong>เฉลยที่ถูกต้อง:</strong> ${LETTERS[q.ans]}. ${escapeHtml(q.choices[q.ans])}
+                        </div>
+                      </div>
+
+                      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                        <strong class="text-[var(--foreground)]">อธิบายเทคนิค:</strong> ${escapeHtml(q.exp)}
+                      </p>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+
+      const retryWrongBtn = document.getElementById("btn-retry-wrong");
+      if (retryWrongBtn) {
+        retryWrongBtn.addEventListener("click", () => {
+          startSession({ mode: "practice", scope: "WRONG", customIds: wrongIds, shuffle: false });
+        });
+      }
+      document.getElementById("btn-retake-same").addEventListener("click", () => {
+        startSession({ mode: state.mode, scope: state.scope === "WRONG" ? "ALL" : state.scope, shuffle: state.shuffle });
+      });
+      document.getElementById("btn-back-home").addEventListener("click", () => {
+        state.view = "home";
+        render();
+      });
+      main.querySelectorAll("[data-res-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.resultFilter = btn.dataset.resFilter;
+          renderResult();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. GLOBAL EVENT LISTENERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.getElementById("btn-home-logo").addEventListener("click", () => {
+      stopAudio(false);
+      stopTimer();
+      state.view = "home";
+      render();
+    });
+
+    document.getElementById("btn-cheat-sheet").addEventListener("click", () => {
+      document.getElementById("modal-cheat").classList.remove("hidden");
+    });
+    document.getElementById("btn-close-cheat").addEventListener("click", () => {
+      document.getElementById("modal-cheat").classList.add("hidden");
+    });
+    document.getElementById("modal-cheat").addEventListener("click", (e) => {
+      if (e.target.id === "modal-cheat") e.target.classList.add("hidden");
+    });
+
+    document.getElementById("btn-open-nav").addEventListener("click", openNavModal);
+    document.getElementById("btn-close-nav").addEventListener("click", closeNavModal);
+    document.getElementById("modal-nav").addEventListener("click", (e) => {
+      if (e.target.id === "modal-nav") closeNavModal();
+    });
+    document.getElementById("btn-nav-submit").addEventListener("click", () => {
+      closeNavModal();
+      confirmAndFinish();
+    });
+    document.getElementById("btn-finish-top").addEventListener("click", confirmAndFinish);
+
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "quiz") return;
+      if (!document.getElementById("modal-cheat").classList.contains("hidden")) {
+        if (e.key === "Escape") document.getElementById("modal-cheat").classList.add("hidden");
+        return;
+      }
+      if (!document.getElementById("modal-nav").classList.contains("hidden")) {
+        if (e.key === "Escape") closeNavModal();
+        return;
+      }
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (e.key === "ArrowRight") {
+        if (state.currentIdx < state.queue.length - 1) goToIndex(state.currentIdx + 1);
+      } else if (e.key === "ArrowLeft") {
+        if (state.currentIdx > 0) goToIndex(state.currentIdx - 1);
+      } else if (e.key.toLowerCase() === "h") {
+        toggleHint();
+      } else if (e.key.toLowerCase() === "p" && q.tid) {
+        playTrack(q.tid);
+      } else if (["1", "2", "3", "4"].includes(e.key)) {
+        selectAnswer(q.id, Number(e.key) - 1);
+      }
+    });
+
+    window.addEventListener("beforeunload", () => stopAudio(false));
+
+    // Expose bank for automated verification
+    window.__KEPT_BANK__ = { PARTS, AUDIO_TRACKS, PASSAGES, QUESTIONS };
+
+    render();
+  })();
+  </script>
+</body>
+</html>
